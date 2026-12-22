@@ -186,9 +186,11 @@ button:active {
   max-width: 100%;
 }
 
-.context-pill-btn:hover {
+@media (hover: hover) and (pointer: fine) {
+  .context-pill-btn:hover {
   border-color: var(--green);
   background: #F8FAFC;
+}
 }
 
 .context-pill-text {
@@ -220,7 +222,13 @@ button:active {
   color: var(--ink-secondary);
 }
 
-.settings-trigger:hover,
+@media (hover: hover) and (pointer: fine) {
+  .settings-trigger:hover {
+  background: var(--green2);
+  border-color: var(--green);
+  color: var(--green);
+}
+}
 .settings-trigger[aria-pressed="true"] {
   background: var(--green2);
   border-color: var(--green);
@@ -306,9 +314,11 @@ button:active {
   white-space: nowrap;
 }
 
-.primary:hover {
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover {
   background: var(--green-dark) !important;
   border-color: var(--green-dark) !important;
+}
 }
 
 .primary.small,
@@ -335,8 +345,10 @@ button:active {
   white-space: nowrap;
 }
 
-.secondary-blue:hover {
+@media (hover: hover) and (pointer: fine) {
+  .secondary-blue:hover {
   background: #BFDBFE !important;
+}
 }
 
 .secondary {
@@ -391,11 +403,13 @@ button:active {
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
-.pill-action-gray:hover {
+@media (hover: hover) and (pointer: fine) {
+  .pill-action-gray:hover {
   background: #e2e8f0;
   color: var(--ink, #1e293b);
+}
 }
 
 /* ==========================================================================
@@ -1641,7 +1655,12 @@ dialog.bottom-sheet-dialog .modal-head h2 {
   border: 1.5px solid var(--green);
 }
 
-.context-casual-card:hover,
+@media (hover: hover) and (pointer: fine) {
+  .context-casual-card:hover {
+  border-color: var(--blue);
+  background: #F8FAFC;
+}
+}
 .context-casual-card.active-casual {
   border-color: var(--blue);
   background: #F8FAFC;
@@ -2054,7 +2073,12 @@ dialog.subscreen-dialog .subscreen-form-wrap > * {
   padding: 0;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
-.casual-more-btn:hover,
+@media (hover: hover) and (pointer: fine) {
+  .casual-more-btn:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+}
 .casual-more-btn[aria-expanded="true"] {
   background: var(--line);
   color: var(--ink);
@@ -2095,7 +2119,11 @@ dialog.subscreen-dialog .subscreen-form-wrap > * {
   flex-shrink: 0;
   color: var(--muted);
 }
-.casual-menu-item:hover,
+@media (hover: hover) and (pointer: fine) {
+  .casual-menu-item:hover {
+  background: var(--surface-subtle);
+}
+}
 .casual-menu-item:active {
   background: var(--surface-subtle);
 }
@@ -2105,7 +2133,11 @@ dialog.subscreen-dialog .subscreen-form-wrap > * {
 .casual-menu-item.danger svg {
   color: var(--error);
 }
-.casual-menu-item.danger:hover,
+@media (hover: hover) and (pointer: fine) {
+  .casual-menu-item.danger:hover {
+  background: var(--error-bg);
+}
+}
 .casual-menu-item.danger:active {
   background: var(--error-bg);
 }
@@ -2282,7 +2314,11 @@ dialog.subscreen-dialog .subscreen-form-wrap > * {
   cursor: pointer;
   transition: background 0.12s ease;
 }
-.court-suggest-item:hover,
+@media (hover: hover) and (pointer: fine) {
+  .court-suggest-item:hover {
+  background: var(--green2, #EFEDFF);
+}
+}
 .court-suggest-item.active {
   background: var(--green2, #EFEDFF);
 }
@@ -2342,10 +2378,12 @@ dialog.subscreen-dialog .subscreen-form-wrap > * {
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
-.btn-quick-count:hover {
+@media (hover: hover) and (pointer: fine) {
+  .btn-quick-count:hover {
   color: var(--ink);
+}
 }
 .btn-quick-count.active {
   background: #FFFFFF;
@@ -2392,7 +2430,7 @@ dialog.subscreen-dialog .subscreen-form-wrap > * {
   justify-content: center;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .cp-gender-toggle.is-male {
   background: #EEF2FF;
@@ -2423,7 +2461,12 @@ dialog.subscreen-dialog .subscreen-form-wrap > * {
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
-.cp-del-btn:hover,
+@media (hover: hover) and (pointer: fine) {
+  .cp-del-btn:hover {
+  background: var(--error-bg, #FEF2F2);
+  color: var(--error, #DC2626);
+}
+}
 .cp-del-btn:active {
   background: var(--error-bg, #FEF2F2);
   color: var(--error, #DC2626);
@@ -2568,9 +2611,11 @@ dialog.subscreen-dialog .subscreen-form-wrap > * {
   user-select: none;
   flex-shrink: 0;
 }
-.stepper-btn:hover {
+@media (hover: hover) and (pointer: fine) {
+  .stepper-btn:hover {
   background: var(--green2, #EFEDFF) !important;
   color: var(--green, #7755E7) !important;
+}
 }
 .stepper-btn:active {
   transform: scale(0.94);
@@ -2758,7 +2803,12 @@ dialog.subscreen-dialog .subscreen-form-wrap > * {
   flex-shrink: 0;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
-.icon-copy-btn:hover,
+@media (hover: hover) and (pointer: fine) {
+  .icon-copy-btn:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+}
 .icon-copy-btn:active {
   background: var(--line);
   color: var(--ink);
@@ -2781,10 +2831,12 @@ dialog.subscreen-dialog .subscreen-form-wrap > * {
   flex-shrink: 0;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
 }
-.copy-icon-btn:hover {
+@media (hover: hover) and (pointer: fine) {
+  .copy-icon-btn:hover {
   background: rgba(119, 85, 231, 0.08);
   border-color: rgba(119, 85, 231, 0.35);
   color: var(--green);
+}
 }
 .copy-icon-btn:active {
   transform: scale(0.95);
@@ -2811,7 +2863,12 @@ dialog.subscreen-dialog .subscreen-form-wrap > * {
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
-.add-player-bottom-btn:hover,
+@media (hover: hover) and (pointer: fine) {
+  .add-player-bottom-btn:hover {
+  background: rgba(119, 85, 231, 0.1);
+  border-color: var(--green, #7755E7);
+}
+}
 .add-player-bottom-btn:active {
   background: rgba(119, 85, 231, 0.1);
   border-color: var(--green, #7755E7);
@@ -3010,10 +3067,12 @@ dialog:not(.bottom-sheet-dialog):not(.subscreen-dialog):not(.settings-fullscreen
   flex-shrink: 0;
 }
 
-.close:hover,
-.drawer-close:hover {
+@media (hover: hover) and (pointer: fine) {
+  .close:hover,
+  .drawer-close:hover {
   background: #E2E8F0 !important;
   color: var(--ink) !important;
+}
 }
 
 label {
@@ -3131,10 +3190,12 @@ dialog.settings-drawer:not(.settings-fullscreen) {
   transition: background 0.15s, border-color 0.15s, transform 0.1s;
 }
 
-.settings-menu button:hover {
+@media (hover: hover) and (pointer: fine) {
+  .settings-menu button:hover {
   background: var(--green2) !important;
   border-color: var(--green) !important;
   color: var(--green-dark) !important;
+}
 }
 
 .settings-menu button span:last-child {
@@ -3143,8 +3204,10 @@ dialog.settings-drawer:not(.settings-fullscreen) {
   color: var(--muted) !important;
 }
 
-.settings-menu button:hover span:last-child {
+@media (hover: hover) and (pointer: fine) {
+  .settings-menu button:hover span:last-child {
   color: var(--green-dark) !important;
+}
 }
 
 /* Fullscreen Settings Detail Dialog */
@@ -3190,8 +3253,10 @@ dialog.settings-fullscreen {
   padding: 0 !important;
 }
 
-.settings-detail-head button:hover {
+@media (hover: hover) and (pointer: fine) {
+  .settings-detail-head button:hover {
   background: var(--surface-subtle) !important;
+}
 }
 
 .settings-detail-head h1,
@@ -3736,12 +3801,14 @@ dialog.settings-fullscreen {
   justify-content: space-between;
   gap: 12px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.court-vertical-item.court-item-rate:hover {
+@media (hover: hover) and (pointer: fine) {
+  .court-vertical-item.court-item-rate:hover {
   border-color: var(--green);
   background: var(--green2);
+}
 }
 
 .court-rate-left-col {
@@ -3847,13 +3914,15 @@ dialog.settings-fullscreen {
   font-weight: 700;
   color: var(--ink);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.chip-btn:hover {
+@media (hover: hover) and (pointer: fine) {
+  .chip-btn:hover {
   background: var(--green2);
   border-color: var(--green);
   color: var(--green-dark);
+}
 }
 
 .chip-btn.active {
@@ -3927,8 +3996,10 @@ dialog.settings-fullscreen {
   gap: 5px;
 }
 
-.context-pill-btn:hover {
+@media (hover: hover) and (pointer: fine) {
+  .context-pill-btn:hover {
   background: #E2ECFF !important;
+}
 }
 
 .settings-trigger {
@@ -3940,7 +4011,12 @@ dialog.settings-fullscreen {
   box-shadow: none !important;
 }
 
-.settings-trigger:hover,
+@media (hover: hover) and (pointer: fine) {
+  .settings-trigger:hover {
+  background: var(--green2) !important;
+  color: var(--green-deep) !important;
+}
+}
 .settings-trigger[aria-pressed="true"] {
   background: var(--green2) !important;
   color: var(--green-deep) !important;
@@ -4006,8 +4082,10 @@ dialog.settings-fullscreen {
   white-space: nowrap;
 }
 
-.btn-soft-neutral:hover {
+@media (hover: hover) and (pointer: fine) {
+  .btn-soft-neutral:hover {
   background: #E2ECFF !important;
+}
 }
 
 .currency-unit {
@@ -4147,9 +4225,11 @@ dialog textarea:focus {
   border: 1px solid var(--line) !important;
   box-shadow: none !important;
 }
-#settleCourtOwnerBtn:hover,
-#settleCourtOwnerBtnTx:hover {
+@media (hover: hover) and (pointer: fine) {
+  #settleCourtOwnerBtn:hover,
+  #settleCourtOwnerBtnTx:hover {
   background: var(--line) !important;
+}
 }
 
 .hero-team-card,

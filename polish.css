@@ -1,0 +1,47 @@
+/* Lớp hoàn thiện cảm giác chạm và chuyển động. Nạp sau cùng; bỏ file này là gỡ được toàn bộ. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Bớt cảm giác "trang web": không nháy khi chạm, không kéo giãn trang, không bôi đen chữ trên nút */
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+html, body { overscroll-behavior: none; }
+dialog, dialog form, .attendance-rows { overscroll-behavior: contain; }
+button, a, label, select, [role="button"] { touch-action: manipulation; }
+button, [role="button"], .tab {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Phản hồi ngay khi ngón tay chạm. Dùng thuộc tính scale để không đè transform sẵn có */
+button {
+  transition: scale 120ms var(--ease-out), transform 120ms var(--ease-out),
+    background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease !important;
+}
+button:active:not(:disabled) { scale: 0.97; }
+
+/* Số tiền thẳng hàng, không nhảy khi đổi giá trị */
+.transaction-amount, .amount, .balance, .currency-unit,
+.stats strong, .finance-cards strong, #courtEstimateAmount, #financeIncome, #financeExpense {
+  font-variant-numeric: tabular-nums;
+}
+
+/* iOS tự phóng to trang khi ô nhập nhỏ hơn 16px */
+@media (pointer: coarse) {
+  input, textarea, select:not(.presence-select):not(.payment-select) { font-size: 16px !important; }
+}
+
+/* Hộp thoại: hiện ra nhẹ thay vì bật đột ngột. Chuyển tab không hiệu ứng vì dùng liên tục */
+dialog[open]:not(.bottom-sheet-dialog) { animation: dialogIn 200ms var(--ease-out); }
+dialog.bottom-sheet-dialog[open] { animation: sheetSlideUp 300ms var(--ease-drawer) !important; }
+dialog[open]::backdrop { animation: fadeIn 200ms ease; }
+@keyframes dialogIn { from { opacity: 0; transform: translateY(8px) scale(0.97); } }
+@keyframes fadeIn { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  dialog[open]:not(.bottom-sheet-dialog),
+  dialog.bottom-sheet-dialog[open] { animation: fadeIn 200ms ease !important; }
+  button:active:not(:disabled) { scale: 1; opacity: 0.75; }
+}

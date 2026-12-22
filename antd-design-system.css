@@ -112,10 +112,16 @@ button, input, select { font: inherit; }
   border: 1px solid var(--antd-primary);
   color: #fff;
 }
-.primary:hover, .mini-btn:not(.light):hover, .filter.active:hover { background: var(--antd-primary-hover); border-color: var(--antd-primary-hover); color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover,
+  .mini-btn:not(.light):hover,
+  .filter.active:hover { background: var(--antd-primary-hover); border-color: var(--antd-primary-hover); color: #fff; }
+}
 .primary:active, .mini-btn:not(.light):active, .filter.active:active { background: var(--antd-primary-active); border-color: var(--antd-primary-active); }
 .mini-btn:not(.light) { background: var(--antd-primary) !important; border-color: var(--antd-primary) !important; color: #fff !important; }
-.mini-btn:not(.light):hover { background: var(--antd-primary-hover) !important; border-color: var(--antd-primary-hover) !important; }
+@media (hover: hover) and (pointer: fine) {
+  .mini-btn:not(.light):hover { background: var(--antd-primary-hover) !important; border-color: var(--antd-primary-hover) !important; }
+}
 .primary:focus-visible, .secondary:focus-visible, .mini-btn:focus-visible,
 .filter:focus-visible, .text-btn:focus-visible, .fab:focus-visible,
 .icon-btn:focus-visible, .tab:focus-visible, input:focus-visible, select:focus-visible {
@@ -126,15 +132,25 @@ button, input, select { font: inherit; }
 .primary, .secondary { min-height: 44px; padding: 0 16px; }
 .primary.small { min-height: 40px; padding: 0 14px; }
 .secondary, .mini-btn.light { background: #fff; border: 1px solid var(--antd-border); color: var(--antd-text); }
-.secondary:hover, .mini-btn.light:hover { background: #fff; border-color: var(--antd-primary-hover); color: var(--antd-primary); }
+@media (hover: hover) and (pointer: fine) {
+  .secondary:hover,
+  .mini-btn.light:hover { background: #fff; border-color: var(--antd-primary-hover); color: var(--antd-primary); }
+}
 .mini-btn { min-height: 40px; padding: 0 12px; }
 .filter { min-height: 40px; padding: 0 14px; border: 1px solid var(--antd-border); border-radius: var(--antd-radius); background: #fff; color: var(--antd-text); }
-.filter:hover { border-color: var(--antd-primary-hover); color: var(--antd-primary); }
+@media (hover: hover) and (pointer: fine) {
+  .filter:hover { border-color: var(--antd-primary-hover); color: var(--antd-primary); }
+}
 .text-btn { color: var(--antd-primary); }
-.text-btn:hover { color: var(--antd-primary-hover); }
+@media (hover: hover) and (pointer: fine) {
+  .text-btn:hover { color: var(--antd-primary-hover); }
+}
 .icon-btn { background: var(--antd-primary); border-radius: 14px; box-shadow: var(--antd-shadow); }
 .fab { background: var(--antd-primary) !important; border-radius: 50%; box-shadow: 0 4px 14px rgba(0, 0, 0, .18); }
-.fab:hover, .icon-btn:hover { background: var(--antd-primary-hover); }
+@media (hover: hover) and (pointer: fine) {
+  .fab:hover,
+  .icon-btn:hover { background: var(--antd-primary-hover); }
+}
 .tabbar { background: rgba(255, 255, 255, .96); border-top: 1px solid var(--antd-border-secondary); }
 .tab { color: var(--antd-text-secondary); }
 .tab.active { color: var(--antd-primary); }
@@ -146,7 +162,9 @@ button, input, select { font: inherit; }
 
 .finance-month { background: var(--antd-surface); border: 1px solid var(--antd-border-secondary); border-radius: var(--antd-radius); }
 .finance-month button { color: var(--antd-primary); }
-.finance-month button:hover { background: var(--antd-primary-bg); }
+@media (hover: hover) and (pointer: fine) {
+  .finance-month button:hover { background: var(--antd-primary-bg); }
+}
 .transactions, .member-list { padding-left: 16px; padding-right: 16px; }
 
 dialog { border-radius: var(--antd-radius-lg); box-shadow: 0 6px 16px rgba(0, 0, 0, .12); }
@@ -154,11 +172,16 @@ dialog::backdrop { background: rgba(0, 0, 0, .45); backdrop-filter: blur(2px); }
 dialog form { background: var(--antd-surface); }
 .modal-head h2 { color: var(--antd-text); font-size: 22px; font-weight: 600; }
 .close { background: var(--antd-fill-tertiary); color: var(--antd-text-secondary); border-radius: var(--antd-radius); }
-.close:hover { background: var(--antd-fill-secondary); color: var(--antd-text); }
+@media (hover: hover) and (pointer: fine) {
+  .close:hover { background: var(--antd-fill-secondary); color: var(--antd-text); }
+}
 label { color: var(--antd-text); font-weight: 500; }
 input, select { min-height: 44px; border: 1px solid var(--antd-border); border-radius: var(--antd-radius); background-color: #fff; color: var(--antd-text); }
 input::placeholder { color: var(--antd-text-tertiary); }
-input:hover, select:hover { border-color: var(--antd-primary-hover); }
+@media (hover: hover) and (pointer: fine) {
+  input:hover,
+  select:hover { border-color: var(--antd-primary-hover); }
+}
 input:focus, select:focus { border-color: var(--antd-primary); box-shadow: 0 0 0 2px rgba(93, 129, 208, .12); outline: 0; }
 .hint { background: var(--antd-primary-bg); border-radius: var(--antd-radius); color: var(--antd-text-secondary); }
 .attendance-total { background: var(--antd-primary-bg); border-radius: var(--antd-radius); }

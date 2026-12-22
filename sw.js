@@ -1,14 +1,15 @@
-const CACHE = 'san-cau-ui-70-20-5-5-v112';
+const CACHE = 'san-cau-ui-70-20-5-5-v113';
 const FILES = [
-  './icons.js?v=ui-70-20-5-5-v112',
-  './layout.js?v=ui-70-20-5-5-v112',
-  './cloud-sync.js?v=ui-70-20-5-5-v112',
-  './sports-theme.css?v=ui-70-20-5-5-v112',
+  './polish.css?v=ui-70-20-5-5-v113',
+  './icons.js?v=ui-70-20-5-5-v113',
+  './layout.js?v=ui-70-20-5-5-v113',
+  './cloud-sync.js?v=ui-70-20-5-5-v113',
+  './sports-theme.css?v=ui-70-20-5-5-v113',
   './',
   './index.html',
-  './style.css?v=ui-70-20-5-5-v112',
-  './antd-design-system.css?v=ui-70-20-5-5-v112',
-  './app.js?v=ui-70-20-5-5-v112',
+  './style.css?v=ui-70-20-5-5-v113',
+  './antd-design-system.css?v=ui-70-20-5-5-v113',
+  './app.js?v=ui-70-20-5-5-v113',
   './manifest.json',
   './apple-touch-icon.png',
   './icon-192.png',
