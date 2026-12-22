@@ -57,7 +57,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
   font-size: 14px;
   line-height: 1.5;
   padding-bottom: calc(92px + env(safe-area-inset-bottom));
@@ -3934,8 +3934,8 @@ dialog.settings-fullscreen {
 
 /* 2. Bottom Navigation Bar (Full-tile active mint block) */
 .tabbar {
-  height: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
-  padding: 6px 16px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+  height: calc(56px + max(env(safe-area-inset-bottom, 0px) - 12px, 6px)) !important;
+  padding: 4px 16px max(env(safe-area-inset-bottom, 0px) - 12px, 6px) !important;
   background: rgba(248, 249, 255, 0.92) !important;
   backdrop-filter: blur(24px) !important;
   -webkit-backdrop-filter: blur(24px) !important;
@@ -4040,7 +4040,7 @@ dialog.settings-fullscreen {
 }
 
 dialog {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif !important;
   background: #FFFFFF !important;
   border: 0 !important;
   border-radius: 24px !important;
@@ -4334,7 +4334,7 @@ dialog textarea:focus {
 .text-link-green {
   border: 0;
   background: transparent;
-  color: var(--blue);
+  color: var(--green);
   font-size: 12.5px;
   font-weight: 600;
   padding: 4px 2px;
@@ -4385,7 +4385,7 @@ dialog textarea:focus {
 
 .transaction-icon {
   background: var(--surface-subtle) !important;
-  color: var(--blue) !important;
+  color: var(--green) !important;
 }
 
 .transaction-icon .tx-svg {
@@ -4577,7 +4577,7 @@ dialog textarea:focus {
   height: 40px !important;
   border-radius: 12px !important;
   background: var(--surface-subtle) !important;
-  color: var(--blue) !important;
+  color: var(--green) !important;
 }
 
 .transaction-title {
