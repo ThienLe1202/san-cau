@@ -437,6 +437,7 @@ state.teams.forEach(t => {
   }
 });
 state.casualMatches = Array.isArray(state.casualMatches) ? state.casualMatches : [];
+state.courtRate = rateFor(monthKey(today()));
 
 function syncActiveTeamToRegistry() {
   const activeId = state.activeTeamId || 'team-default';
@@ -448,6 +449,7 @@ function syncActiveTeamToRegistry() {
     opening: Number(state.opening || 0),
     openingDate: state.openingDate || today(),
     courtRate: Number(state.courtRate || 75000),
+    rateHistory: JSON.parse(JSON.stringify(rateHistory())),
     courtName: state.courtName || 'Sân số 1',
     courtNumber: state.courtNumber || '',
     courtAddress: state.courtAddress || '',
@@ -515,6 +517,8 @@ function switchTeam(targetTeamId) {
   state.opening = Number(target.opening || 0);
   state.openingDate = target.openingDate || today();
   state.courtRate = Number(target.courtRate || 75000);
+  state.rateHistory = JSON.parse(JSON.stringify(target.rateHistory || []));
+  state.courtRate = rateFor(monthKey(today()));
   state.courtName = target.courtName || 'Sân số 1';
   state.courtNumber = target.courtNumber || '';
   state.courtAddress = target.courtAddress || '';
@@ -728,6 +732,26 @@ function sessionHours(s) {
     [eh, em] = (s.end || '19:30').split(':').map(Number);
   return ((eh * 60 + em - sh * 60 - sm) + 1440) % 1440 / 60;
 }
+// Giá sân theo tháng: đổi giá chỉ áp dụng từ tháng được chọn, tháng cũ giữ giá cũ
+function rateHistory() {
+  if (!Array.isArray(state.rateHistory) || !state.rateHistory.length) {
+    state.rateHistory = [{ from: '', rate: Number(state.courtRate || 75000) }];
+  }
+  return state.rateHistory;
+}
+function rateFor(month) {
+  const list = rateHistory();
+  return Number((list.filter(e => e.from <= month).pop() || list[0]).rate);
+}
+function nextMonthKey() {
+  const [y, m] = monthKey(today()).split('-').map(Number);
+  return monthKey(localDate(new Date(y, m, 1, 12)));
+}
+function setTeamRate(rate, from) {
+  if (rate === rateFor(from)) return;
+  state.rateHistory = rateHistory().filter(e => e.from < from).concat({ from, rate });
+  state.courtRate = rateFor(monthKey(today()));
+}
 function sessionCost(s) {
   return Math.round(Number(s.courtHours ?? sessionHours(s)) * Number(s.courtRate ?? state.courtRate));
 }
@@ -899,8 +923,8 @@ function autoEnsureUpcomingSessions(force = false) {
         courtNumber: template.courtNumber,
         status: 'played',
         courtHours: template.courtHours,
-        courtRate: template.courtRate,
-        courtCost: template.courtCost,
+        courtRate: rateFor(monthKey(isoDate)),
+        courtCost: Math.round(template.courtHours * rateFor(monthKey(isoDate))),
         passAmount: 0,
         passDate: null,
         attendees: []
@@ -1112,7 +1136,8 @@ function render() {
         : 'Chưa nhập số sân';
     }
     $('dashboardCourtAddress').textContent = cAddr ? cAddr : 'Chưa cập nhật địa chỉ sân (Bấm để bổ sung)';
-    $('dashboardCourtRate').textContent = fmt(cRate);
+    const upcomingRate = rateHistory().find(e => e.from > thisMonth);
+    $('dashboardCourtRate').textContent = fmt(cRate) + (upcomingRate ? ` (từ ${monthLabel(upcomingRate.from)}: ${fmt(upcomingRate.rate)})` : '');
 
     const est = monthlyCourtEstimate(thisMonth);
     if ($('dashboardCourtEstimateAmount')) {
@@ -1274,8 +1299,7 @@ function monthlyCourtEstimate(month) {
   const [year, mon] = (month || monthKey(today())).split('-').map(Number);
   const daysInMonth = new Date(year, mon, 0).getDate();
   const weekdays = getScheduledWeekdays();
-  const sampleSession = state.sessions.find(s => Number(s.courtRate) > 0);
-  const rate = Number(state.courtRate || sampleSession?.courtRate || 75000);
+  const rate = rateFor(month || monthKey(today()));
 
   // Cố định tất cả thứ 3 và thứ 5 trong tháng, mỗi ngày 2 tiếng
   // Tiền trả cho sân = Giá sân theo giờ × Tổng giờ (không liên quan đến việc nhường sân)
@@ -1304,7 +1328,7 @@ function previewMonthlyCourtEstimate(month, customRate = null) {
   const [year, mon] = (month || monthKey(today())).split('-').map(Number);
   const daysInMonth = new Date(year, mon, 0).getDate();
   const weekdays = getScheduledWeekdays();
-  const rate = customRate != null && Number(customRate) > 0 ? Number(customRate) : Number(state.courtRate || 75000);
+  const rate = customRate != null && Number(customRate) > 0 ? Number(customRate) : rateFor(month || monthKey(today()));
 
   let count = 0;
   for (let day = 1; day <= daysInMonth; day++) {
@@ -1320,7 +1344,7 @@ function previewMonthlyCourtEstimate(month, customRate = null) {
   return { count, hours: totalHours, rate, amount: totalAmount, fixed: true };
 }
 
-function updateTeamCourtInfo({ name, number, address, rate }) {
+function updateTeamCourtInfo({ name, number, address, rate, from }) {
   const newName = String(name || '').trim() || 'Sân số 1';
   const newNumber = String(number || '').trim();
   const newAddress = String(address || '').trim();
@@ -1329,7 +1353,7 @@ function updateTeamCourtInfo({ name, number, address, rate }) {
   state.courtName = newName;
   state.courtNumber = newNumber;
   state.courtAddress = newAddress;
-  state.courtRate = newRate;
+  setTeamRate(newRate, from);
 
   // Lưu hoặc cập nhật vào danh bạ sân đã nhập (state.courts) để ghi nhớ lâu dài trong data
   const normNewName = normalizeVi(newName);
@@ -1358,29 +1382,32 @@ function updateTeamCourtInfo({ name, number, address, rate }) {
     s.courtAddress = newAddress;
     s.courtId = courtObj.id;
     if (s.status !== 'passed') {
-      s.courtRate = newRate;
+      s.courtRate = rateFor(monthKey(s.date));
       const hrs = Number(s.courtHours ?? sessionHours(s)) || 2;
-      s.courtCost = Math.round(hrs * newRate);
+      s.courtCost = Math.round(hrs * s.courtRate);
     }
   }
 
   save();
   const numLabel = newNumber ? ` · Sân ${newNumber}` : '';
-  showToast(`Đã lưu ${newName}${numLabel} (${fmt(newRate)}/giờ) cho các buổi chưa diễn ra`);
+  showToast(`Đã lưu ${newName}${numLabel} (${fmt(newRate)}/giờ từ ${monthLabel(from)})`);
+}
+
+function chosenRateMonth() {
+  return $('teamCourtRateFrom')?.value === 'now' ? monthKey(today()) : nextMonthKey();
 }
 
 function updateTeamCourtPreview() {
+  const month = chosenRateMonth();
   const rateInput = parseMoneyK($('teamCourtInputRate')?.value) || 0;
-  const est = previewMonthlyCourtEstimate(monthKey(today()), rateInput > 0 ? rateInput : null);
+  const est = previewMonthlyCourtEstimate(month, rateInput > 0 ? rateInput : null);
   if ($('teamCourtPreviewAmount')) {
     $('teamCourtPreviewAmount').textContent = fmt(est.amount);
   }
   if ($('teamCourtPreviewDetail')) {
-    const curMonthKey = monthKey(today());
-    const effRate = rateInput > 0 ? rateInput : (state.courtRate || 75000);
-    const mStr = monthLabel(curMonthKey);
+    const mStr = monthLabel(month);
     const capMonth = mStr.charAt(0).toUpperCase() + mStr.slice(1);
-    $('teamCourtPreviewDetail').textContent = `${capMonth} · ${est.count} buổi · ${est.hours.toLocaleString('vi-VN')} giờ × ${fmt(effRate)}/giờ`;
+    $('teamCourtPreviewDetail').textContent = `${capMonth} · ${est.count} buổi · ${est.hours.toLocaleString('vi-VN')} giờ × ${fmt(est.rate)}/giờ`;
   }
 }
 
@@ -1423,10 +1450,17 @@ function openTeamCourtEditDialog(focusFieldId = null) {
   }
 
   // Giá sân
-  if ($('teamCourtInputRate')) $('teamCourtInputRate').value = fmtMoneyK(state.courtRate || 75000);
+  const latestRate = Number(rateHistory()[rateHistory().length - 1].rate);
+  if ($('teamCourtInputRate')) $('teamCourtInputRate').value = fmtMoneyK(latestRate);
+  const fromSelect = $('teamCourtRateFrom');
+  if (fromSelect) {
+    fromSelect.options[0].textContent = `Từ ${monthLabel(nextMonthKey())} (tháng sau)`;
+    fromSelect.options[1].textContent = `Từ ${monthLabel(monthKey(today()))} (tháng này)`;
+    fromSelect.value = 'next';
+  }
 
   document.querySelectorAll('.quick-rate-chips .chip-btn').forEach(b => {
-    b.classList.toggle('active', Number(b.dataset.rate) === Number(state.courtRate));
+    b.classList.toggle('active', Number(b.dataset.rate) === latestRate);
   });
 
   updateTeamCourtPreview();
@@ -1787,7 +1821,7 @@ function openSession(s = null) {
   const duration = s ? Number(s.courtHours ?? sessionHours(s)) : 2,
     hours = COURT_HOURS.includes(duration) ? duration : 2;
   $('courtHours').value = String(hours);
-  $('courtHourlyRate').value = fmtMoneyK(s?.courtRate ?? (s?.courtCost != null ? s.courtCost / hours : state.courtRate));
+  $('courtHourlyRate').value = fmtMoneyK(s?.courtRate ?? (s?.courtCost != null ? s.courtCost / hours : rateFor(monthKey($('sessionDate').value))));
   $('deleteSession').hidden = !s;
   updateSessionStatusFields();
   $('sessionDialog').showModal();
@@ -3520,8 +3554,6 @@ $('sessionForm').addEventListener('submit', e => {
         : '';
     if (!confirm(`Xác nhận chuyển buổi ${shortDate(item.date)} sang "Nhường sân"?${loss}`)) return;
   }
-  const newHourlyRate = parseMoneyK($('courtHourlyRate').value) || 0;
-  if (newHourlyRate > 0) state.courtRate = newHourlyRate;
   const ix = state.sessions.findIndex(s => s.id === sid);
   if (ix >= 0) state.sessions[ix] = item;
   else state.sessions.push(item);
@@ -3551,6 +3583,11 @@ $('sessionDate').addEventListener('change', updateSessionStatusFields);
 $('sessionStart').addEventListener('change', updateCourtCost);
 $('courtHours').addEventListener('change', updateCourtCost);
 $('courtHourlyRate').addEventListener('input', updateCourtCost);
+$('sessionDate').addEventListener('change', () => {
+  if ($('sessionId').value || !$('sessionDate').value) return;
+  $('courtHourlyRate').value = fmtMoneyK(rateFor(monthKey($('sessionDate').value)));
+  updateCourtCost();
+});
 $('deleteSession').onclick = () => {
   const sid = $('sessionId').value;
   if (confirm('Xóa buổi chơi này và các ghi nhận liên quan?')) {
@@ -3894,6 +3931,8 @@ $('teamCourtInputName')?.addEventListener('change', e => {
   }
 });
 
+$('teamCourtRateFrom')?.addEventListener('change', updateTeamCourtPreview);
+
 $('teamCourtInputRate')?.addEventListener('input', () => {
   const currentRate = parseMoneyK($('teamCourtInputRate').value);
   document.querySelectorAll('.quick-rate-chips .chip-btn').forEach(b => {
@@ -3930,7 +3969,7 @@ $('teamCourtEditForm')?.addEventListener('submit', e => {
     showToast('Vui lòng nhập giá sân theo giờ hợp lệ (> 0)');
     return;
   }
-  updateTeamCourtInfo({ name, number, address, rate });
+  updateTeamCourtInfo({ name, number, address, rate, from: chosenRateMonth() });
   $('teamCourtEditDialog')?.close();
 });
 
