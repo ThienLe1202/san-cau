@@ -11,24 +11,20 @@
   settings.innerHTML = `
     <div class="page-title">
       <div>
-        <p class="eyebrow">QUẢN LÝ ỨNG DỤNG</p>
         <h1 id="settingsTitle">Cài đặt</h1>
       </div>
-      <button class="drawer-close" id="settingsBack" type="button" aria-label="Đóng cài đặt">×</button>
+      <button class="drawer-close" id="settingsBack" type="button" aria-label="Đóng cài đặt">${ph('x')}</button>
     </div>
     <div class="settings-sections">
       <section class="settings-card" id="feesSettings">
         <h2>Phí tham gia</h2>
-        <p>Đặt mức thu cho mỗi người trong một buổi chơi.</p>
       </section>
       <section class="settings-card" id="fundSettings">
         <h2>Thiết lập quỹ</h2>
-        <p>Số dư và ngày bắt đầu theo dõi.</p>
       </section>
       <section class="settings-card" id="accountSettings"></section>
       <section class="settings-card" id="backupSettings">
         <h2>Sao lưu &amp; Khôi phục dữ liệu</h2>
-        <p>Tải bản sao lưu (.json) về máy hoặc khôi phục lại từ file đã lưu.</p>
       </section>
     </div>
   `;
@@ -40,10 +36,7 @@
   topActions.className = 'header-actions';
   topActions.innerHTML = `
     <button id="openSettings" type="button" class="settings-trigger" aria-label="Cài đặt" aria-pressed="false" title="Cài đặt & Sao lưu">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d="m9 3-.6 2.1-1.7 1L4.6 5.6 2.9 8.5l1.5 1.6v2l-1.5 1.6 1.7 2.9 2.1-.5 1.7 1L9 19.2h3.4l.6-2.1 1.7-1 2.1.5 1.7-2.9-1.5-1.6v-2l1.5-1.6-1.7-2.9-2.1.5-1.7-1L12.4 3Z" transform="translate(1 1)"/>
-        <circle cx="11.7" cy="12.1" r="3.1"/>
-      </svg>
+      <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M237.94,107.21a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A111.92,111.92,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.63a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z"/></svg>
     </button>
   `;
   topRight?.append(topActions);
@@ -69,7 +62,7 @@
   detail.setAttribute('aria-labelledby', 'settingsDetailTitle');
   detail.innerHTML = `
     <header class="settings-detail-head">
-      <button type="button" class="secondary" id="settingsDetailBack" aria-label="Quay lại Cài đặt">←</button>
+      <button type="button" class="secondary" id="settingsDetailBack" aria-label="Quay lại Cài đặt">${ph('caret-left')}</button>
       <h1 id="settingsDetailTitle"></h1>
     </header>
     <div class="settings-detail-body"></div>
@@ -92,7 +85,7 @@
   items.forEach(([id, title]) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.innerHTML = `<span>${title}</span><span aria-hidden="true">›</span>`;
+    button.innerHTML = `<span>${title}</span><span aria-hidden="true">${ph('caret-right')}</span>`;
     button.onclick = () => {
       if (id === 'fundSettings') {
         $('editOpening')?.click();
@@ -127,7 +120,7 @@
       openingHead.classList.add('settings-detail-head');
       const openingClose = openingHead.querySelector('.close');
       if (openingClose) {
-        openingClose.textContent = '←';
+        openingClose.innerHTML = ph('caret-left');
         openingClose.setAttribute('aria-label', 'Quay lại Cài đặt');
         openingClose.className = 'secondary';
         openingHead.prepend(openingClose);
@@ -151,7 +144,7 @@
   if (feeFields) {
     const hint = feeFields.querySelector('.hint');
     if (hint) {
-      hint.innerHTML = '<strong>Áp dụng cho lần ghi nhận mới</strong><br>Các khoản đã ghi nhận trước đó giữ nguyên mức phí.';
+      hint.innerHTML = 'Chỉ áp dụng cho lần ghi nhận mới.';
     }
     const submitBtn = feeFields.querySelector('button[type="submit"]');
     if (submitBtn) submitBtn.textContent = 'Lưu thay đổi';

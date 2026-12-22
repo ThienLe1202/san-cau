@@ -189,15 +189,15 @@ function focusSelectMoneyK(input) {
   });
 })();
 
-const TX_EDIT_ICON_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"></path></svg>';
-const TX_TRASH_ICON_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>';
+const TX_EDIT_ICON_SVG = '<svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM192,108.68,147.31,64l24-24L216,84.68Z"/></svg>';
+const TX_TRASH_ICON_SVG = '<svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM112,168a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm0-120H96V40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8Z"/></svg>';
 
 function genderIcon(gender) {
   const isFemale = gender === 'female';
   if (isFemale) {
-    return `<svg class="gender-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9.5" r="5"></circle><line x1="12" y1="14.5" x2="12" y2="21"></line><line x1="8.5" y1="17.5" x2="15.5" y2="17.5"></line></svg>`;
+    return `<svg class="gender-svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,144a40,40,0,1,1,40-40A40,40,0,0,1,128,144ZM216,40V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V40A16,16,0,0,1,56,24H200A16,16,0,0,1,216,40ZM136,176V159.42a56,56,0,1,0-16,0V176H96a8,8,0,0,0,0,16h24v16a8,8,0,0,0,16,0V192h24a8,8,0,0,0,0-16Z"/></svg>`;
   }
-  return `<svg class="gender-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="13.5" r="5"></circle><line x1="19" y1="5" x2="14" y2="10"></line><polyline points="14.5 5 19 5 19 9.5"></polyline></svg>`;
+  return `<svg class="gender-svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M152,140a36,36,0,1,1-36-36A36,36,0,0,1,152,140ZM216,40V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V40A16,16,0,0,1,56,24H200A16,16,0,0,1,216,40ZM192,72a8,8,0,0,0-8-8H152a8,8,0,0,0,0,16h12.69l-18,18A52.08,52.08,0,1,0,158,109.35l18-18V104a8,8,0,0,0,16,0Z"/></svg>`;
 }
 
 function normalizeVi(str) {
@@ -771,8 +771,8 @@ function updateCourtCost() {
     $('sessionEnd').value = String(Math.floor(end / 60)).padStart(2, '0') + ':' + String(end % 60).padStart(2, '0');
   }
   $('sessionCostHint').textContent = $('sessionStatus').value === 'passed'
-    ? 'Buổi nhường sân không tính tiền sân team; tiền thu sẽ cộng vào quỹ.'
-    : hours + ' giờ × ' + fmt(rate) + '/giờ = ' + fmt(Number($('courtCost').value)) + ' · Trả cuối tháng, chưa trừ quỹ.';
+    ? 'Tiền nhường sân cộng vào quỹ.'
+    : hours + ' giờ × ' + fmt(rate) + '/giờ = ' + fmt(Number($('courtCost').value));
 }
 
 function courtLabel(c) {
@@ -988,7 +988,7 @@ function makeSessionCard(s) {
                 <b>${esc(venueTitle)}${esc(courtNo)}</b>
               </div>
               <div class="passed-income-box">
-                <span>🤝 Thu tiền nhường sân: <b>+${fmt(costAmount)}</b></span>
+                <span>${ph('handshake')} Thu tiền nhường sân: <b>+${fmt(costAmount)}</b></span>
                 <span class="status-pill success">Đã cộng quỹ</span>
               </div>
             </div>
@@ -1034,8 +1034,8 @@ function makeSessionCard(s) {
         <div class="session-bottom">
           <div class="attendee-meta-col">
             ${slotRemaining > 0
-              ? `<small class="slot-warning-dot">● Còn trống ${slotRemaining} suất đánh</small>`
-              : `<small class="slot-warning-dot" style="color:var(--green)">● Đã đủ suất đánh</small>`}
+              ? `<small class="slot-warning-dot">${ph('circle')} Còn trống ${slotRemaining} suất đánh</small>`
+              : `<small class="slot-warning-dot" style="color:var(--green)">${ph('circle')} Đã đủ suất đánh</small>`}
             <span class="attendee-badge-blue">(${fixedCount} cố định, ${guestCount} khách)</span>
           </div>
           <div class="session-actions">
@@ -1076,7 +1076,7 @@ function render() {
   }
   if ($('contextSwitcherIcon')) {
     $('contextSwitcherIcon').hidden = isCasual;
-    $('contextSwitcherIcon').textContent = isCasual ? '' : '🏸';
+    $('contextSwitcherIcon').innerHTML = isCasual ? '' : ph('racquet');
   }
   if ($('contextSwitcherLabel')) $('contextSwitcherLabel').textContent = isCasual ? 'Kèo Vãng Lai' : (state.teamName || 'Team T3 – T5');
   if ($('mainTabbar')) $('mainTabbar').hidden = isCasual;
@@ -1185,7 +1185,7 @@ function render() {
           <span class="amount text-error">${fmt(charge(a))}</span>
         </div>
       </div>`).join('')
-    : '<div class="empty">Tuyệt vời! Chưa có khoản phí nào tồn đọng 🎉</div>';
+    : '<div class="empty">Tuyệt vời! Chưa có khoản phí nào tồn đọng ' + ph('confetti') + '</div>';
 
   // Upcoming Sessions on Dashboard
   const future = [...state.sessions].filter(s => s.date >= now).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
@@ -1204,7 +1204,7 @@ function render() {
   // Members Tab (Tab 3)
   if ($('memberMonthLabel')) $('memberMonthLabel').textContent = monthLabel(memberMonth);
   if ($('memberMonth')) $('memberMonth').value = memberMonth;
-  $('memberAttendanceHint').textContent = 'Số buổi thực tế có mặt trên sân trong ' + monthLabel(memberMonth) + ' (không tính đăng ký nhưng vắng)';
+  $('memberAttendanceHint').textContent = 'Buổi có mặt · ' + monthLabel(memberMonth);
   $('memberCount').innerHTML = `<span class="status-dot"></span> ${state.members.length} cố định`;
   if ($('memberCountHeading')) $('memberCountHeading').textContent = String(state.members.length);
   if ($('memberStatsUpdated')) {
@@ -1425,7 +1425,7 @@ function openTeamCourtEditDialog(focusFieldId = null) {
 
     selectName.innerHTML = courts.map(c => `
       <option value="${esc(c.name)}">${esc(c.name)}</option>
-    `).join('') + '<option value="__custom__">＋ Nhập tên sân khác...</option>';
+    `).join('') + '<option value="__custom__">Nhập tên sân khác...</option>';
 
     if (matched) {
       selectName.value = matched.name;
@@ -1482,12 +1482,12 @@ function fmtHtml(n, sign = '') {
 
 function buildTransactionIconHtml(t) {
   if (t.type === 'shuttle') {
-    return '<svg class="tx-svg" width="18" height="18" viewBox="0 0 19.9991 20.0006" fill="none" aria-hidden="true"><path d="M10.3 0.00150749C9.33 0.0315075 8.58 0.841507 8.61 1.80151C8.62 2.04151 8.67 2.27151 8.77 2.50151L9.06 3.14151C9.1 3.27151 9.03 3.41151 8.89 3.45151C8.8 3.50151 8.7 3.45151 8.63 3.37151L8.21 2.82151C7.88 2.40151 7.38 2.14151 6.85 2.13151C5.88 2.11151 5.08 2.88151 5.06 3.84151C5.05 4.26151 5.19 4.66151 5.45 5.00151L5.87 5.50151H5.88C5.96 5.63151 5.93 5.79151 5.82 5.87151C5.73 5.94151 5.61 5.94151 5.53 5.87151L5 5.45151C4.66 5.19151 4.25 5.05151 3.84 5.06151C2.88 5.08151 2.11 5.88151 2.13 6.85151C2.14 7.38151 2.4 7.88151 2.82 8.21151L3.39 8.65151C3.5 8.75151 3.5 8.91151 3.38 9.00151C3.31 9.07151 3.21 9.09151 3.12 9.05151H3.11L2.5 8.77151C2.27 8.68151 2.04 8.62151 1.8 8.61151C0.84 8.58151 0.03 9.34151 0 10.3115C0 11.0315 0.4 11.6915 1.06 11.9715L12.45 17.0415L17.04 12.4515L11.97 1.06151C11.69 0.391507 11 -0.0284925 10.3 0.00150749ZM11.13 4.10151C11.55 4.09151 11.93 4.33151 12.09 4.71151L15.14 11.5515L11.19 7.61151L10.26 5.50151C9.96 4.87151 10.42 4.12151 11.13 4.10151ZM7.85 6.85151C8.12 6.85151 8.37 6.95151 8.56 7.15151L13.37 11.9615C13.77 12.3415 13.78 12.9715 13.4 13.3715C13 13.7715 12.38 13.7815 11.96 13.3715L7.15 8.56151C6.75 8.18151 6.74 7.54151 7.13 7.15151C7.32 6.95151 7.58 6.85151 7.85 6.85151ZM5.13 10.1715C5.26 10.1715 5.4 10.2115 5.5 10.2615L7.63 11.2015L11.57 15.1415L4.71 12.0915C3.69 11.6515 4.03 10.1415 5.13 10.1715ZM18.28 14.0415L14.04 18.2815L14.89 19.1315C15.65 19.8815 16.75 20.1715 17.78 19.9015C18.81 19.6215 19.62 18.8115 19.9 17.7815C20.17 16.75 19.88 15.65 19.13 14.8915L18.28 14.0415Z" fill="currentColor"/></svg>';
+    return '<svg class="tx-svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M230,26.05C202-1.88,151.53,3.16,117.4,37.3c-31.79,31.79-38.33,77.77-16.51,106.49L71.33,173.35l-.68-.68a16,16,0,0,0-22.64,0L20.69,200a16,16,0,0,0,0,22.64l12.69,12.69a16,16,0,0,0,22.63,0h0L83.34,208a16,16,0,0,0,0-22.63l-.69-.69,29.56-29.56c11.29,8.58,25.24,12.79,40,12.79,22.72,0,47.25-10,66.54-29.3C252.83,104.47,257.88,54,230,26.05ZM224.23,104H200.06v-32h32A72.45,72.45,0,0,1,224.23,104ZM136,149.61A44.15,44.15,0,0,1,106.39,120H136ZM104,104a72.24,72.24,0,0,1,7.86-32H136v32Zm48-32h32v32h-32Zm77.67-16H200.06V26.28a44.23,44.23,0,0,1,29.66,29.66Zm-45.82-32h.16v32h-32V31.76A72.47,72.47,0,0,1,183.9,23.9ZM136,42.06V55.94H122.16a89.72,89.72,0,0,1,6.56-7.32A93.17,93.17,0,0,1,136,42.06Zm16,109.92V120h32v24.16A72.24,72.24,0,0,1,152.05,152Zm48-18.14V120H214a91.62,91.62,0,0,1-6.56,7.32A89.64,89.64,0,0,1,200.06,133.84Z"/></svg>';
   }
   if (t.amount < 0) {
-    return '<svg class="tx-svg" width="18" height="17" viewBox="0 0 19 18" fill="none" aria-hidden="true"><path d="M18 15V16C18 16.5304 17.7893 17.0391 17.4142 17.4142C17.0391 17.7893 16.5304 18 16 18H2C0.89 18 0 17.1 0 16V2C0 1.46957 0.210714 0.960859 0.585786 0.585786C0.960859 0.210714 1.46957 0 2 0H16C16.5304 0 17.0391 0.210714 17.4142 0.585786C17.7893 0.960859 18 1.46957 18 2V3H9C7.89 3 7 3.9 7 5V13C7 13.5304 7.21071 14.0391 7.58579 14.4142C7.96086 14.7893 8.46957 15 9 15H18ZM9 13H19V5H9V13ZM13 10.5C12.6022 10.5 12.2206 10.342 11.9393 10.0607C11.658 9.77936 11.5 9.39782 11.5 9C11.5 8.60218 11.658 8.22064 11.9393 7.93934C12.2206 7.65804 12.6022 7.5 13 7.5C13.3978 7.5 13.7794 7.65804 14.0607 7.93934C14.342 8.22064 14.5 8.60218 14.5 9C14.5 9.39782 14.342 9.77936 14.0607 10.0607C13.7794 10.342 13.3978 10.5 13 10.5Z" fill="currentColor"/></svg>';
+    return '<svg class="tx-svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M168,128a40,40,0,1,1-40-40A40,40,0,0,1,168,128Zm80-64V192a8,8,0,0,1-8,8H16a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H240A8,8,0,0,1,248,64Zm-16,46.35A56.78,56.78,0,0,1,193.65,72H62.35A56.78,56.78,0,0,1,24,110.35v35.3A56.78,56.78,0,0,1,62.35,184h131.3A56.78,56.78,0,0,1,232,145.65Z"/></svg>';
   }
-  return '<svg class="tx-svg" width="20" height="15" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M4 0H22V12H4V0ZM13 3C13.7956 3 14.5587 3.31607 15.1213 3.87868C15.6839 4.44129 16 5.20435 16 6C16 6.79565 15.6839 7.55871 15.1213 8.12132C14.5587 8.68393 13.7956 9 13 9C12.2044 9 11.4413 8.68393 10.8787 8.12132C10.3161 7.55871 10 6.79565 10 6C10 5.20435 10.3161 4.44129 10.8787 3.87868C11.4413 3.31607 12.2044 3 13 3V3ZM8 2C8 2.53043 7.78929 3.03914 7.41421 3.41421C7.03914 3.78929 6.53043 4 6 4V8C6.53043 8 7.03914 8.21071 7.41421 8.58579C7.78929 8.96086 8 9.46957 8 10H18C18 9.46957 18.2107 8.96086 18.5858 8.58579C18.9609 8.21071 19.4696 8 20 8V4C19.4696 4 18.9609 3.78929 18.5858 3.41421C18.2107 3.03914 18 2.53043 18 2H8ZM0 4H2V14H18V16H0V4Z" fill="currentColor"/></svg>';
+  return '<svg class="tx-svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M184,89.57V84c0-25.08-37.83-44-88-44S8,58.92,8,84v40c0,20.89,26.25,37.49,64,42.46V172c0,25.08,37.83,44,88,44s88-18.92,88-44V132C248,111.3,222.58,94.68,184,89.57ZM56,146.87C36.41,141.4,24,132.39,24,124V109.93c8.16,5.78,19.09,10.44,32,13.57Zm80-23.37c12.91-3.13,23.84-7.79,32-13.57V124c0,8.39-12.41,17.4-32,22.87Zm-16,71.37C100.41,189.4,88,180.39,88,172v-4.17c2.63.1,5.29.17,8,.17,3.88,0,7.67-.13,11.39-.35A121.92,121.92,0,0,0,120,171.41Zm0-44.62A163,163,0,0,1,96,152a163,163,0,0,1-24-1.75V126.46A183.74,183.74,0,0,0,96,128a183.74,183.74,0,0,0,24-1.54Zm64,48a165.45,165.45,0,0,1-48,0V174.4a179.48,179.48,0,0,0,24,1.6,183.74,183.74,0,0,0,24-1.54ZM232,172c0,8.39-12.41,17.4-32,22.87V171.5c12.91-3.13,23.84-7.79,32-13.57Z"/></svg>';
 }
 
 function renderFinance() {
@@ -1650,7 +1650,7 @@ function openContextSwitcher() {
           </div>
           <p>${memCount} thành viên · Quỹ: <b class="text-primary">${fmt(teamBal)}</b></p>
         </div>
-        <span class="context-check-circle ${active ? 'checked' : ''}">${active ? '✓' : ''}</span>
+        <span class="context-check-circle ${active ? 'checked' : ''}">${active ? ph('check') : ''}</span>
       </button>`;
   }).join('');
 
@@ -1747,7 +1747,7 @@ function updateSessionStatusFields() {
 }
 function renderCourtOptions(selected = 'court-default') {
   const select = $('sessionCourt');
-  select.innerHTML = state.courts.map(c => `<option value="${esc(c.id)}">${esc(courtLabel(c))}</option>`).join('') + '<option value="__add__">＋ Thêm sân</option>';
+  select.innerHTML = state.courts.map(c => `<option value="${esc(c.id)}">${esc(courtLabel(c))}</option>`).join('') + '<option value="__add__">Thêm sân</option>';
   select.value = state.courts.some(c => c.id === selected) ? selected : (state.courts.find(c => c.name === (selected || ''))?.id || 'court-default');
   select.dataset.previous = select.value;
 }
@@ -1883,8 +1883,8 @@ function openAttendance(s) {
     courtNumber = s.courtNumber ?? court?.number,
     courtText = `${courtLabel({ name: courtName })}${courtNumber ? ` (Sân ${courtNumber})` : ''}`;
   $('attendanceMeta').innerHTML = `
-    <div class="meta-line-1">🕒 ${esc(s.start)} – ${esc(s.end)} &nbsp;•&nbsp; 📍 ${esc(courtText)}</div>
-    <div class="meta-line-2">👥 Tối đa 8 người</div>
+    <div class="meta-line-1">${ph('clock')} ${esc(s.start)} – ${esc(s.end)} &nbsp;•&nbsp; ${ph('map-pin')} ${esc(courtText)}</div>
+    <div class="meta-line-2">${ph('users')} Tối đa 8 người</div>
   `;
   $('attendanceRows').innerHTML = '';
   attendanceActiveTab = 'fixed';
@@ -1931,7 +1931,7 @@ function renderAttendanceRows(records) {
   const visible = records.map((a, i) => ({ a, i })).filter(({ a }) => attendanceActiveTab === 'guest' ? a.guest : !a.guest);
   $('attendanceRows').innerHTML = '';
   if (attendanceActiveTab === 'guest') {
-    $('attendanceRows').insertAdjacentHTML('beforeend', '<button type="button" class="attendance-add-row" id="addGuest">＋ Thêm khách vãng lai</button>');
+    $('attendanceRows').insertAdjacentHTML('beforeend', '<button type="button" class="attendance-add-row" id="addGuest">' + ph('plus') + ' Thêm khách vãng lai</button>');
   }
   if (!visible.length) {
     $('attendanceRows').insertAdjacentHTML('beforeend', `<div class="attendance-empty">${attendanceActiveTab === 'guest' ? 'Chưa có khách vãng lai trong buổi này.' : 'Không có thành viên cố định.'}</div>`);
@@ -1952,28 +1952,28 @@ function renderAttendanceRows(records) {
           <span>Tiền khách chuyển trước</span>
           <label class="paid-toggle-pill ${a.paid !== false ? 'paid' : 'unpaid'}">
             <input type="checkbox" class="att-paid-check" data-paid-index="${i}" ${a.paid !== false ? 'checked' : ''}>
-            <span>${a.paid !== false ? '✓ Đã thu' : 'Chưa thu'}</span>
+            <span>${a.paid !== false ? ph('check') + ' Đã thu' : 'Chưa thu'}</span>
           </label>
         </div>`;
     } else if (!isPresent) {
       paymentSubRow = `
         <div class="player-card-foot muted-foot">
-          <span>${isAbsentExcused ? 'Vắng có báo · Miễn thu hôm nay' : 'Không tham gia buổi này'}</span>
+          <span>${isAbsentExcused ? 'Vắng có báo' : 'Vắng'}</span>
           <strong>0 ₫</strong>
         </div>`;
     } else if (isMonthly) {
       paymentSubRow = `
         <div class="player-card-foot">
-          <span>Hình thức thanh toán</span>
-          <span class="status-pill secondary">🏢 Ghi sổ tháng</span>
+          <span></span>
+          <span class="status-pill secondary">${ph('buildings')} Ghi sổ tháng</span>
         </div>`;
     } else {
       paymentSubRow = `
         <div class="player-card-foot">
-          <span>Trạng thái phí sân</span>
+          <span></span>
           <label class="paid-toggle-pill ${a.paid ? 'paid' : 'unpaid'}">
             <input type="checkbox" class="att-paid-check" data-paid-index="${i}" ${a.paid ? 'checked' : ''}>
-            <span>${a.paid ? '✓ Đã đóng' : '⏳ Chưa đóng'}</span>
+            <span>${a.paid ? ph('check') + ' Đã đóng' : ph('hourglass') + ' Chưa đóng'}</span>
           </label>
         </div>`;
     }
@@ -2387,7 +2387,7 @@ function renderCasualHub() {
             <span class="amount text-error">${fmt(fee)}</span>
           </div>
         </div>`).join('')
-      : '<div class="empty">Tuyệt vời! Chưa có khoản phí nào tồn đọng 🎉</div>';
+      : '<div class="empty">Tuyệt vời! Chưa có khoản phí nào tồn đọng ' + ph('confetti') + '</div>';
   }
 
   if ($('casualCountAll')) $('casualCountAll').textContent = String(all.length);
@@ -2443,7 +2443,7 @@ function renderCasualHub() {
                 <div class="casual-avatars-row">
                   <div class="avatar-stack">${avatars}</div>
                   <small class="${remaining > 0 ? 'text-warning' : 'text-success'}">
-                    ${remaining > 0 ? `Còn thiếu ${fmt(remaining)}` : '✓ Đã thu đủ 100%'}
+                    ${remaining > 0 ? `Còn thiếu ${fmt(remaining)}` : ph('check') + ' Đã thu đủ 100%'}
                   </small>
                 </div>
               </div>
@@ -2456,7 +2456,7 @@ function renderCasualHub() {
         }).join('')
       : `<div class="empty">
           <p>Chưa có kèo vãng lai nào đang mở.</p>
-          <button type="button" class="primary small" id="emptyCreateCasualBtn">＋ Tạo kèo vãng lai mới</button>
+          <button type="button" class="primary small" id="emptyCreateCasualBtn">${ph('plus')} Tạo kèo vãng lai mới</button>
         </div>`;
   }
 
@@ -2469,13 +2469,13 @@ function renderCasualHub() {
             <article class="session-card casual-past-card" data-casual-collect="${esc(m.id)}">
               <div class="casual-past-head">
                 <strong>${esc(m.title)} (${esc(shortDate(m.date))})</strong>
-                <span class="status-pill success">✓ Đã tất toán (0đ dư)</span>
+                <span class="status-pill success">${ph('check')} Đã tất toán (0đ dư)</span>
               </div>
               <p class="casual-past-meta">${esc(formatCasualVenue(m))} • ${totalCount} người • <b>Tổng ${fmt(calc.totalCost)}</b></p>
-              ${m.courtAddress ? `<p class="casual-past-address"><small>📍 ${esc(m.courtAddress)}</small></p>` : ''}
+              ${m.courtAddress ? `<p class="casual-past-address"><small>${ph('map-pin')} ${esc(m.courtAddress)}</small></p>` : ''}
               <div class="casual-past-foot">
-                <span>💵 Nam: ${fmt(calc.maleFee)} · Nữ: ${fmt(calc.femaleFee)}</span>
-                <span class="text-secondary">Chi tiết ›</span>
+                <span>${ph('money')} Nam: ${fmt(calc.maleFee)} · Nữ: ${fmt(calc.femaleFee)}</span>
+                <span class="text-secondary">Chi tiết ${ph('caret-right')}</span>
               </div>
             </article>`;
         }).join('')
@@ -2569,7 +2569,7 @@ function renderCasualCourtSuggestions(rawQuery) {
   box.innerHTML = currentCourtSuggestions.map((c, idx) => `
     <button type="button" class="court-suggest-item" role="option" data-suggest-idx="${idx}">
       <span class="court-suggest-name">${esc(c.name)}</span>
-      ${c.address ? `<span class="court-suggest-addr">📍 ${esc(c.address)}</span>` : ''}
+      ${c.address ? `<span class="court-suggest-addr">${ph('map-pin')} ${esc(c.address)}</span>` : ''}
     </button>
   `).join('');
   box.hidden = false;
@@ -2699,7 +2699,7 @@ function renderCasualPlayersEditor() {
       <span class="cp-idx">${idx + 1}</span>
       <input type="text" class="cp-name-input" value="${esc(p.name)}" placeholder="Người chơi ${idx + 1}${idx === 0 ? ' (Bạn)' : ''}">
       <button type="button" class="cp-gender-toggle ${p.gender === 'female' ? 'is-female' : 'is-male'}" data-toggle-gender="${idx}" data-gender="${p.gender === 'female' ? 'female' : 'male'}" aria-label="Đổi giới tính">${p.gender === 'female' ? 'Nữ' : 'Nam'}</button>
-      <button type="button" class="cp-del-btn" data-del-cp="${idx}" aria-label="Xóa">×</button>
+      <button type="button" class="cp-del-btn" data-del-cp="${idx}" aria-label="Xóa">${ph('x')}</button>
     </div>
   `).join('');
 }
@@ -2971,7 +2971,7 @@ function renderCasualCollectModal(m) {
 
   if ($('collectMatchInfoBox')) {
     const venueStr = formatCasualVenue(m);
-    $('collectMatchInfoBox').textContent = `🕒 ${m.timeRange || '18:00 - 20:00'} · 📍 ${venueStr}`;
+    $('collectMatchInfoBox').innerHTML = `${ph('clock')} ${esc(m.timeRange || '18:00 - 20:00')} · ${ph('map-pin')} ${esc(venueStr)}`;
   }
 
   if ($('collectShuttleCount')) $('collectShuttleCount').value = m.shuttleCount ?? 5;
@@ -3016,7 +3016,7 @@ function renderCasualCollectModal(m) {
   $('casualCollectedBig').textContent = fmt(calc.actualCollected);
   $('casualTargetSmall').textContent = `/ ${fmt(calc.totalCost)}`;
   $('casualCollectProgressBar').style.width = `${pct}%`;
-  $('casualCollectStatusPill').textContent = paidCount === players.length && players.length > 0 ? '🎉 Đạt 100% — Đủ tiền trả sân' : `Đang thu (${paidCount}/${players.length})`;
+  $('casualCollectStatusPill').innerHTML = paidCount === players.length && players.length > 0 ? ph('confetti') + ' Đạt 100% — Đủ tiền trả sân' : `Đang thu (${paidCount}/${players.length})`;
   if ($('casualMetricTotal')) $('casualMetricTotal').textContent = fmt(calc.totalCost);
   if ($('casualMetricPaid')) $('casualMetricPaid').textContent = fmt(calc.actualCollected);
   if ($('casualMetricDiff')) $('casualMetricDiff').textContent = diff === 0 ? '0 ₫' : (diff > 0 ? `+${fmt(diff)}` : `−${fmt(Math.abs(diff))}`);
@@ -3035,11 +3035,11 @@ function renderCasualCollectModal(m) {
   const markBtn = $('markAllCasualPaidBtn');
   if (markBtn) {
     if (allPaid) {
-      markBtn.textContent = '↺ Bỏ đánh dấu tất cả';
+      markBtn.innerHTML = ph('arrow-counter-clockwise') + ' Bỏ đánh dấu tất cả';
       markBtn.className = 'pill-action-gray';
       markBtn.title = 'Bấm để hoàn tác và chuyển tất cả về Chưa đóng';
     } else {
-      markBtn.textContent = '✓ Tất cả đã đóng';
+      markBtn.innerHTML = ph('check') + ' Tất cả đã đóng';
       markBtn.className = 'pill-action-green';
       markBtn.title = 'Bấm để đánh dấu tất cả người chơi đã đóng tiền';
     }

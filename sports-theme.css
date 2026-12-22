@@ -4964,3 +4964,7 @@ dialog .money-k-wrap {
 
 
 
+
+/* Phosphor fill icons */
+.ph { width: 1em; height: 1em; flex: none; vertical-align: -0.125em; }
+.slot-warning-dot .ph { width: .7em; height: .7em; vertical-align: 0; }
