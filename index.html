@@ -19,7 +19,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css?v=ui-70-20-5-5-v18">
   <link rel="stylesheet" href="antd-design-system.css?v=ui-70-20-5-5-v18">
-  <link rel="stylesheet" href="sports-theme.css?v=ui-70-20-5-5-v105">
+  <link rel="stylesheet" href="sports-theme.css?v=ui-70-20-5-5-v106">
 </head>
 <body>
   <!-- TOPBAR: Level 1 Context Switcher + Quick Actions -->
@@ -279,13 +279,13 @@
       <div class="finance-cards">
         <article class="finance-stat-card">
           <div class="stat-card-top">
-            <span>Tổng thu</span>
+            <span>Thu trong tháng</span>
           </div>
           <strong id="financeIncome">+0 ₫</strong>
         </article>
         <article class="finance-stat-card">
           <div class="stat-card-top">
-            <span>Tổng chi</span>
+            <span>Chi trong tháng</span>
           </div>
           <strong id="financeExpense">−0 ₫</strong>
         </article>
@@ -407,6 +407,15 @@
       <div class="tx-full-header">
         <h1>Lịch sử thu chi</h1>
         <p class="page-subtitle" id="transactionHint">Mọi khoản thu chi đều minh bạch theo tháng</p>
+      </div>
+
+      <div class="finance-month">
+        <button type="button" id="historyPrevMonth" aria-label="Tháng trước">‹</button>
+        <strong id="historyMonth"></strong>
+        <button type="button" id="historyNextMonth" aria-label="Tháng sau">›</button>
+      </div>
+      <div class="filter-row">
+        <button type="button" class="filter" id="historyAllBtn" aria-pressed="false">Tất cả thời gian</button>
       </div>
 
       <div class="filter-row transaction-filters" role="tablist" aria-label="Lọc giao dịch">
@@ -1146,7 +1155,7 @@
         <small id="teamCourtPreviewDetail">0 buổi · 0 giờ × 0 ₫/giờ</small>
       </div>
 
-      <p class="hint">⚠️ Khi thay đổi giá giờ sân, mục tiền sân tạm tính sẽ lập tức thay đổi theo, áp dụng cho tháng này luôn.</p>
+      <p class="hint">⚠️ Thông tin mới chỉ áp dụng cho các buổi chưa diễn ra. Giá mới vẫn làm thay đổi tiền sân tạm tính của tháng.</p>
 
       <div class="dialog-actions">
         <button type="button" class="secondary" id="cancelTeamCourtEdit">Hủy</button>
@@ -1157,8 +1166,8 @@
 
   <div id="toast" class="toast" role="status"></div>
 
-  <script src="layout.js?v=ui-70-20-5-5-v105"></script>
-  <script src="app.js?v=ui-70-20-5-5-v105"></script>
-  <script src="cloud-sync.js?v=ui-70-20-5-5-v105"></script>
+  <script src="layout.js?v=ui-70-20-5-5-v106"></script>
+  <script src="app.js?v=ui-70-20-5-5-v106"></script>
+  <script src="cloud-sync.js?v=ui-70-20-5-5-v106"></script>
 </body>
 </html>

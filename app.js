@@ -12,6 +12,21 @@ const KEY = 'san-cau-data-v1',
   id = () => Math.random().toString(36).slice(2, 10),
   esc = (x = '') => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// A session that has started keeps the court details it was played with.
+function hasStarted(s) {
+  const now = new Date(),
+    hm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+  return s.date < today() || (s.date === today() && (s.start || '00:00') <= hm);
+}
+
+// Sessions older than PASS_LOCK_DAYS can no longer be switched to "passed".
+const PASS_LOCK_DAYS = 7;
+function passLocked(date) {
+  const limit = new Date();
+  limit.setDate(limit.getDate() - PASS_LOCK_DAYS);
+  return Boolean(date) && date < localDate(limit);
+}
+
 function parseMoneyK(val) {
   if (val == null) return 0;
   const s = String(val).trim().toLowerCase().replace(/\s+/g, '').replace(/[kđ₫]/g, '').replace(',', '.');
@@ -334,9 +349,10 @@ for (const s of state.sessions) {
     state.courts.push(court);
   }
   s.courtId = court.id;
-  s.courtName = court.name;
-  s.courtAddress = court.address;
-  s.courtNumber = court.number;
+  const keep = hasStarted(s) && !String(s.courtName || '').includes('__add__');
+  s.courtName = keep ? s.courtName || court.name : court.name;
+  s.courtAddress = keep ? s.courtAddress ?? court.address : court.address;
+  s.courtNumber = keep ? s.courtNumber ?? court.number : court.number;
 }
 
 // 2.1 Chuẩn hóa sân cố định gắn với team hiện tại
@@ -384,7 +400,8 @@ function normalizeTeamSessions(sessions, members, fees) {
         attendee.feeAmount = Number(attendee.paidAmount) > 0 ? Number(attendee.paidAmount) : defaultFee;
       }
       const memberObj = mems.find(m => m.id === attendee.memberId);
-      const isMonthly = !attendee.guest && Boolean(attendee.monthlyPayment || memberObj?.paymentMode === 'monthly');
+      const isMonthly = !attendee.guest && Boolean(attendee.monthlyPayment ?? (memberObj?.paymentMode === 'monthly'));
+      if (!attendee.guest) attendee.monthlyPayment = isMonthly;
       if (!attendee.guest && attendee.presence !== 'present') {
         attendee.paid = false;
         attendee.paidAmount = 0;
@@ -463,7 +480,7 @@ function charge(a, fees = state.fees) {
 function isMonthlyAttendee(a, members = state.members) {
   if (a.guest) return false;
   const m = (members || []).find(x => x.id === a.memberId);
-  return Boolean(a.monthlyPayment || m?.paymentMode === 'monthly');
+  return Boolean(a.monthlyPayment ?? (m?.paymentMode === 'monthly'));
 }
 function attendeePaidAmount(a, members = state.members, fees = state.fees) {
   if (!a.paid) return 0;
@@ -523,6 +540,17 @@ function monthlyReceived(memberId, month, excludeId = '') {
   return state.monthlyReceipts
     .filter(r => r.memberId === memberId && r.month === month && r.id !== excludeId)
     .reduce((n, r) => n + Number(r.amount || 0), 0);
+}
+function confirmDeleteMember(memberId) {
+  const due = state.sessions
+      .filter(s => s.status !== 'passed')
+      .reduce((n, s) => n + (s.attendees || [])
+        .filter(a => a.memberId === memberId && !a.guest && a.presence === 'present' && isMonthlyAttendee(a) && !a.paid)
+        .reduce((sum, a) => sum + charge(a), 0), 0),
+    received = state.monthlyReceipts.filter(r => r.memberId === memberId).reduce((n, r) => n + Number(r.amount || 0), 0),
+    owed = due - received,
+    warning = owed > 0 ? `\n\nThành viên này còn nợ ${fmt(owed)} phí tháng. Xoá rồi sẽ không thu được khoản này nữa.` : '';
+  return confirm('Xóa thành viên khỏi danh bạ? Lịch sử buổi chơi được giữ lại.' + warning);
 }
 function renderMonthlySummary(preserveAmount = false) {
   const mid = $('monthlyMember').value,
@@ -630,6 +658,12 @@ function saveFees(e) {
 }
 
 function save() {
+  for (const m of state.casualMatches || []) {
+    if (m.status === 'settled' && (m.players || []).some(p => !p.paid)) {
+      m.status = 'open';
+      delete m.settledAt;
+    }
+  }
   syncActiveTeamToRegistry();
   localStorage.setItem(KEY, JSON.stringify(state));
   render();
@@ -903,8 +937,10 @@ function makeSessionCard(s) {
     monthShort = 'Th' + (dObj.getMonth() + 1),
     costAmount = passed ? Number(s.passAmount || 0) : Number(s.courtCost || sessionCost(s)),
     court = state.courts.find(c => c.id === s.courtId) || state.courts.find(c => c.name === s.courtName),
-    venueTitle = court ? courtLabel(court) : (s.courtName || s.note || 'Sân số 1'),
-    courtNo = s.courtNumber || court?.number ? ` · Sân số ${s.courtNumber || court.number}` : '',
+    venueTitle = s.courtName ? courtLabel({ name: s.courtName }) : court ? courtLabel(court) : (s.note || 'Sân số 1'),
+    number = s.courtNumber ?? court?.number,
+    address = s.courtAddress ?? court?.address,
+    courtNo = number ? ` · Sân số ${number}` : '',
     collected = sessionCollected(s),
     expected = sessionExpected(s),
     pct = expected > 0 ? Math.min(100, Math.round((collected / expected) * 100)) : (done ? 100 : 0);
@@ -954,7 +990,7 @@ function makeSessionCard(s) {
             </div>
             <div class="session-location">
               <b>${esc(venueTitle)}${esc(courtNo)}</b>
-              ${(s.courtAddress || court?.address) ? `<span>${esc(s.courtAddress || court.address)}</span>` : ''}
+              ${address ? `<span>${esc(address)}</span>` : ''}
             </div>
           </div>
           <button type="button" class="session-chev" data-edit-session="${esc(s.id)}" aria-label="Sửa buổi">⋯</button>
@@ -998,6 +1034,7 @@ function memberAttendanceCount(memberId, mk) {
 
 let transactionFilter = 'all';
 let financePreviewFilter = 'all';
+let historyAllTime = false;
 let activeFilter = 'upcoming';
 let casualFilter = 'all';
 let financeCursor = new Date();
@@ -1134,6 +1171,7 @@ function render() {
   // All Sessions on Tab 2
   const sorted = [...state.sessions].sort((a, b) => a.date.localeCompare(b.date));
   const shown = sorted.filter(s => activeFilter === 'all' || (activeFilter === 'past' ? s.date < now : s.date >= now));
+  if (activeFilter === 'past') shown.reverse(); // buổi gần nhất lên đầu
   $('allSessions').innerHTML = shown.length
     ? shown.map(makeSessionCard).join('')
     : '<div class="empty">Không có buổi chơi trong mục này.</div>';
@@ -1312,28 +1350,23 @@ function updateTeamCourtInfo({ name, number, address, rate }) {
     }
   });
 
-  // Cập nhật cho tất cả buổi chơi trong tháng hiện tại và sắp tới của team cố định
-  const curMonth = monthKey(today());
-  const todayStr = today();
+  // Chỉ áp dụng cho các buổi chưa diễn ra; buổi đã qua giữ nguyên thông tin sân
   for (const s of state.sessions) {
+    if (hasStarted(s)) continue;
     s.courtName = newName;
     s.courtNumber = newNumber;
     s.courtAddress = newAddress;
-    if (courtObj.id) s.courtId = courtObj.id;
-
-    // Khi thay đổi giá giờ sân thì mục tiền sân tạm tính sẽ lập tức thay đổi theo, thay đổi cho tháng đó luôn
-    if (monthKey(s.date) === curMonth || s.date >= todayStr) {
-      if (s.status !== 'passed') {
-        s.courtRate = newRate;
-        const hrs = Number(s.courtHours ?? sessionHours(s)) || 2;
-        s.courtCost = Math.round(hrs * newRate);
-      }
+    s.courtId = courtObj.id;
+    if (s.status !== 'passed') {
+      s.courtRate = newRate;
+      const hrs = Number(s.courtHours ?? sessionHours(s)) || 2;
+      s.courtCost = Math.round(hrs * newRate);
     }
   }
 
   save();
   const numLabel = newNumber ? ` · Sân ${newNumber}` : '';
-  showToast(`Đã lưu ${newName}${numLabel} (${fmt(newRate)}/giờ) và cập nhật tiền tạm tính tháng này!`);
+  showToast(`Đã lưu ${newName}${numLabel} (${fmt(newRate)}/giờ) cho các buổi chưa diễn ra`);
 }
 
 function updateTeamCourtPreview() {
@@ -1437,11 +1470,6 @@ function renderFinance() {
 
   $('openingSummary').innerHTML = `Số dư đầu kỳ: <strong class="opening-val">${fmt(state.opening)}</strong>`;
 
-  const ins = incomeTotal() + monthlyReceiptsTotal();
-  const outs = expenseTotal();
-  $('financeIncome').innerHTML = fmtHtml(ins, '+');
-  $('financeExpense').innerHTML = fmtHtml(outs, '−');
-
   const allTrans = state.monthlyReceipts
     .map(r => ({
       date: r.date || today(),
@@ -1493,6 +1521,14 @@ function renderFinance() {
 
   allTrans.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
+  // Thu chi theo tháng đang chọn (số dư quỹ vẫn là số hiện tại)
+  const monthTrans = allTrans.filter(t => monthKey(t.date) === mk);
+  $('financeIncome').innerHTML = fmtHtml(monthTrans.reduce((n, t) => n + Math.max(0, t.amount), 0), '+');
+  $('financeExpense').innerHTML = fmtHtml(monthTrans.reduce((n, t) => n + Math.max(0, -t.amount), 0), '−');
+  $('historyMonth').textContent = historyAllTime ? 'Tất cả thời gian' : monthLabel(mk);
+  $('historyAllBtn').classList.toggle('active', historyAllTime);
+  $('historyAllBtn').setAttribute('aria-pressed', String(historyAllTime));
+
   const buildTxRowInner = t => `
         <div class="transaction-icon ${t.amount < 0 ? 'out' : ''} ${t.type === 'shuttle' ? 'is-shuttle' : ''}">
           ${buildTransactionIconHtml(t)}
@@ -1511,7 +1547,7 @@ function renderFinance() {
   // 1. Preview list on Finance tab (top 3 matching category chip)
   const previewContainer = $('transactionsPreview');
   if (previewContainer) {
-    const previewList = allTrans
+    const previewList = monthTrans
       .filter(t => financePreviewFilter === 'all' || t.category === financePreviewFilter)
       .slice(0, 3);
     previewContainer.innerHTML = previewList.length
@@ -1520,7 +1556,7 @@ function renderFinance() {
   }
 
   // 2. Full list on Transactions sub-view (filtered by all/income/expense, with swipe edit/delete)
-  const fullTrans = allTrans.filter(t => transactionFilter === 'all' || (transactionFilter === 'income' ? t.amount > 0 : t.amount < 0));
+  const fullTrans = (historyAllTime ? allTrans : monthTrans).filter(t => transactionFilter === 'all' || (transactionFilter === 'income' ? t.amount > 0 : t.amount < 0));
 
   $('transactions').innerHTML = fullTrans.length
     ? fullTrans.map(t => {
@@ -1542,7 +1578,7 @@ function renderFinance() {
           <div class="transaction-row tx-swipe-content is-editable">${rowInner}</div>
         </div>`;
     }).join('')
-    : '<div class="empty">Chưa có giao dịch nào được ghi nhận.</div>';
+    : '<div class="empty">Chưa có giao dịch nào trong khoảng thời gian này.</div>';
 }
 
 function setView(name) {
@@ -1659,7 +1695,16 @@ $('teamForm')?.addEventListener('submit', e => {
 });
 
 // 8. Courts & Sessions CRUD
+function syncPassLock() {
+  const old = state.sessions.find(s => s.id === $('sessionId').value),
+    locked = old?.status !== 'passed' && (passLocked($('sessionDate').value) || passLocked(old?.date)),
+    option = $('sessionStatus').querySelector('option[value="passed"]');
+  option.disabled = locked;
+  option.textContent = locked ? 'Nhường sân (khoá: buổi đã quá 1 tuần)' : 'Nhường sân cho người khác';
+  if (locked && $('sessionStatus').value === 'passed') $('sessionStatus').value = 'played';
+}
 function updateSessionStatusFields() {
+  syncPassLock();
   const passed = $('sessionStatus').value === 'passed';
   $('passAmountField').hidden = !passed;
   $('courtHours').disabled = passed;
@@ -1714,7 +1759,7 @@ function saveCourt(e) {
     if (!court) return;
     Object.assign(court, { name, address, number });
     for (const s of state.sessions) {
-      if (s.courtId === courtId) {
+      if (s.courtId === courtId && !hasStarted(s)) {
         s.courtName = name;
         s.courtAddress = address;
         s.courtNumber = number;
@@ -1800,7 +1845,9 @@ function openAttendance(s) {
   $('attendanceDialog').dataset.session = s.id;
   $('attendanceTitle').textContent = viDate(s.date);
   const court = state.courts.find(c => c.id === s.courtId) || state.courts.find(c => c.name === s.courtName);
-  const courtText = court ? `${courtLabel(court)}${court.number ? ` (Sân ${court.number})` : ''}` : (s.courtName || 'Sân số 1');
+  const courtName = s.courtName || court?.name || 'Sân số 1',
+    courtNumber = s.courtNumber ?? court?.number,
+    courtText = `${courtLabel({ name: courtName })}${courtNumber ? ` (Sân ${courtNumber})` : ''}`;
   $('attendanceMeta').innerHTML = `
     <div class="meta-line-1">🕒 ${esc(s.start)} – ${esc(s.end)} &nbsp;•&nbsp; 📍 ${esc(courtText)}</div>
     <div class="meta-line-2">👥 Tối đa 8 người</div>
@@ -1859,7 +1906,7 @@ function renderAttendanceRows(records) {
 
   visible.forEach(({ a, i }) => {
     const memberObj = state.members.find(m => m.id === a.memberId);
-    const isMonthly = Boolean(!a.guest && (a.monthlyPayment || memberObj?.paymentMode === 'monthly'));
+    const isMonthly = isMonthlyAttendee(a);
     const feeVal = recordedFee(a);
     const isPresent = a.presence === 'present';
     const isAbsentExcused = a.presence === 'absent';
@@ -2645,6 +2692,8 @@ function readDraftCasualMatch() {
   const venue = formatCasualVenue({ courtName, courtNumber, venue: $('casualVenue')?.value.trim() });
   if ($('casualVenue')) $('casualVenue').value = venue;
 
+  const saved = state.casualMatches.find(x => x.id === $('casualMatchId').value);
+
   return {
     id: $('casualMatchId').value || '',
     title: $('casualTitle').value.trim() || 'Kèo Vãng Lai',
@@ -2659,11 +2708,11 @@ function readDraftCasualMatch() {
     shuttleCount: Number($('casualShuttleCount')?.value) || 0,
     shuttlePrice: parseMoneyK($('casualShuttlePrice').value) || 25000,
     extraCost: parseMoney($('casualExtraCost')?.value) || 0,
-    splitMode: 'equal',
-    femaleDiscount: 15000,
-    customMale: 50000,
-    customFemale: 35000,
-    bankInfo: $('casualBankInfo')?.value?.trim() || '',
+    splitMode: saved?.splitMode || 'equal',
+    femaleDiscount: saved?.femaleDiscount ?? 15000,
+    customMale: saved?.customMale ?? 50000,
+    customFemale: saved?.customFemale ?? 35000,
+    bankInfo: $('casualBankInfo') ? $('casualBankInfo').value.trim() : saved?.bankInfo || '',
     players: draftCasualPlayers
   };
 }
@@ -3319,7 +3368,7 @@ document.addEventListener('click', e => {
   if (delMem) {
     closeAllTxSwipes();
     const mid = delMem.dataset.deleteMember;
-    if (confirm('Xóa thành viên khỏi danh bạ? Lịch sử buổi chơi được giữ lại.')) {
+    if (confirmDeleteMember(mid)) {
       state.members = state.members.filter(m => m.id !== mid);
       save();
       showToast('Đã xóa thành viên');
@@ -3453,6 +3502,24 @@ $('sessionForm').addEventListener('submit', e => {
     passDate: status === 'passed' ? old?.passDate || today() : null,
     attendees: status === 'passed' ? [] : (old?.attendees || [])
   };
+  if (old && old.courtId === item.courtId && hasStarted(old)) {
+    item.courtName = old.courtName;
+    item.courtAddress = old.courtAddress;
+    item.courtNumber = old.courtNumber;
+  }
+  // 1. Nhường sân: khoá sau 1 tuần và hỏi lại trước khi xoá điểm danh
+  if (status === 'passed' && old?.status !== 'passed') {
+    if (passLocked(item.date) || (old && passLocked(old.date))) {
+      alert('Buổi đã quá 1 tuần, không thể chuyển sang nhường sân.');
+      return;
+    }
+    const players = (old?.attendees || []).filter(a => a.guest || a.presence === 'present').length,
+      collected = old ? sessionCollected(old) : 0,
+      loss = players || collected
+        ? `\n\nĐiểm danh (${players} người) và ${fmt(collected)} đã thu của buổi này sẽ bị xoá.`
+        : '';
+    if (!confirm(`Xác nhận chuyển buổi ${shortDate(item.date)} sang "Nhường sân"?${loss}`)) return;
+  }
   const newHourlyRate = parseMoneyK($('courtHourlyRate').value) || 0;
   if (newHourlyRate > 0) state.courtRate = newHourlyRate;
   const ix = state.sessions.findIndex(s => s.id === sid);
@@ -3480,6 +3547,7 @@ $('sessionCourt').addEventListener('change', () => {
   if ($('sessionCourt').value !== '__add__') $('sessionCourt').dataset.previous = $('sessionCourt').value;
 });
 $('sessionStatus').addEventListener('change', updateSessionStatusFields);
+$('sessionDate').addEventListener('change', updateSessionStatusFields);
 $('sessionStart').addEventListener('change', updateCourtCost);
 $('courtHours').addEventListener('change', updateCourtCost);
 $('courtHourlyRate').addEventListener('input', updateCourtCost);
@@ -3612,13 +3680,16 @@ $('attendanceForm').addEventListener('submit', e => {
     showToast('Tối đa 8 người trong một buổi');
     return;
   }
+  // Khoản đã thu từ trước mà chưa có ngày thì giữ theo ngày buổi chơi, khoản mới thu ghi ngày hôm nay
+  const paidBefore = new Set((s.attendees || []).filter(x => x.paid).map(x => x.memberId || x.id));
+  const paidOn = a => a.paidDate || (paidBefore.has(a.memberId || a.id) ? s.date : today());
   rows.forEach(a => {
     if ((!a.feeAmount || Number(a.feeAmount) <= 0) && (a.guest || a.presence === 'present')) a.feeAmount = recordedFee(a);
     const isMonthly = isMonthlyAttendee(a);
     if (a.guest) {
       a.paid = a.paid !== false;
       a.paidAmount = a.paid ? (Number(a.paidAmount) > 0 ? Number(a.paidAmount) : recordedFee(a)) : 0;
-      a.paidDate = a.paid ? (a.paidDate || s.date || today()) : null;
+      a.paidDate = a.paid ? paidOn(a) : null;
     } else if (a.presence !== 'present') {
       a.paid = false;
       a.paidAmount = 0;
@@ -3630,7 +3701,7 @@ $('attendanceForm').addEventListener('submit', e => {
       a.paidDate = null;
     } else if (a.paid) {
       a.paidAmount = Number(a.paidAmount) > 0 ? Number(a.paidAmount) : charge(a);
-      a.paidDate = a.paidDate || s.date || today();
+      a.paidDate = paidOn(a);
     } else {
       a.paidAmount = 0;
       a.paidDate = null;
@@ -3660,12 +3731,8 @@ $('memberForm').addEventListener('submit', e => {
       if (a.memberId === mid) {
         a.name = m.name;
         a.gender = m.gender;
-        a.monthlyPayment = m.paymentMode === 'monthly';
-        if (a.monthlyPayment) {
-          a.paid = false;
-          a.paidAmount = 0;
-          a.paidDate = null;
-        }
+        // Hình thức mới chỉ áp dụng cho buổi chưa diễn ra; tiền đã thu trước được giữ nguyên
+        if (!hasStarted(s) && !a.paid) a.monthlyPayment = m.paymentMode === 'monthly';
       }
     }));
   } else {
@@ -3678,7 +3745,7 @@ $('memberForm').addEventListener('submit', e => {
 
 $('deleteMember').onclick = () => {
   const mid = $('memberId').value;
-  if (confirm('Xóa thành viên khỏi danh bạ? Lịch sử buổi chơi được giữ lại.')) {
+  if (confirmDeleteMember(mid)) {
     state.members = state.members.filter(m => m.id !== mid);
     $('memberDialog').close();
     save();
@@ -3764,6 +3831,17 @@ $('nextMonth').onclick = () => {
   financeCursor.setMonth(financeCursor.getMonth() + 1);
   renderFinance();
 };
+[['historyPrevMonth', -1], ['historyNextMonth', 1]].forEach(([button, step]) => {
+  $(button).onclick = () => {
+    historyAllTime = false;
+    financeCursor.setMonth(financeCursor.getMonth() + step);
+    renderFinance();
+  };
+});
+$('historyAllBtn').onclick = () => {
+  historyAllTime = !historyAllTime;
+  renderFinance();
+};
 
 // 13. Backup File Restore (.json)
 $('importBackupBtn')?.addEventListener('click', () => $('importBackupInput')?.click());
@@ -3783,6 +3861,8 @@ $('importBackupInput')?.addEventListener('change', async e => {
     }
     localStorage.setItem('san-cau-before-import', localStorage.getItem(KEY) || JSON.stringify(state));
     localStorage.setItem(KEY, JSON.stringify(imported));
+    const sync = JSON.parse(localStorage.getItem('san-cau-sync-meta-v1') || 'null');
+    if (sync) localStorage.setItem('san-cau-sync-meta-v1', JSON.stringify({ ...sync, dirty: true }));
     location.reload();
   } catch {
     showToast('Không đọc được file JSON. Vui lòng kiểm tra lại file sao lưu.');
