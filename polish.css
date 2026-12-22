@@ -85,3 +85,13 @@ dialog[open]::backdrop { animation: fadeIn 200ms ease; }
 }
 .roster-sort-label { font-size: 12px !important; }
 .card-section-head, .court-estimate-head { margin-bottom: 12px !important; }
+
+/* ===== Thẻ điểm danh: tên bên trái, thao tác xếp dọc bên phải ===== */
+#attendanceRows .attendance-player-card { padding: 12px !important; }
+#attendanceRows .person { flex: 1; min-width: 0; gap: 12px; }
+#attendanceRows .attendance-name strong { font-size: 14px; line-height: 20px; }
+#attendanceRows .attendance-name small { display: block; font-size: 12px; line-height: 16px; margin-top: 4px; }
+#attendanceRows .player-controls { flex: none; width: 136px; display: flex; flex-direction: column; gap: 8px; }
+#attendanceRows .player-controls .presence-select { width: 100% !important; min-width: 0; height: 36px !important; min-height: 36px; margin: 0; }
+#attendanceRows .paid-toggle-pill input { flex: none; width: 16px; height: 16px; min-height: 0; margin: 0; padding: 0; }
+#attendanceRows .player-controls .paid-toggle-pill { display: flex; justify-content: center; height: 36px; padding: 0 12px; font-size: 12px; }

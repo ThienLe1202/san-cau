@@ -1938,38 +1938,22 @@ function renderAttendanceRows(records) {
     const isPresent = a.presence === 'present';
     const isAbsentExcused = a.presence === 'absent';
 
-    let paymentSubRow = '';
+    // Điểm danh và thu tiền xếp chung một cột bên phải, mọi thẻ cùng một bố cục
+    let paidControl = '';
     if (a.guest) {
-      paymentSubRow = `
-        <div class="player-card-foot">
-          <span>Tiền khách chuyển trước</span>
-          <label class="paid-toggle-pill ${a.paid !== false ? 'paid' : 'unpaid'}">
-            <input type="checkbox" class="att-paid-check" data-paid-index="${i}" ${a.paid !== false ? 'checked' : ''}>
-            <span>${a.paid !== false ? ph('check') + ' Đã thu' : 'Chưa thu'}</span>
-          </label>
-        </div>`;
-    } else if (!isPresent) {
-      paymentSubRow = `
-        <div class="player-card-foot muted-foot">
-          <span>${isAbsentExcused ? 'Vắng có báo' : 'Vắng'}</span>
-          <strong>0 ₫</strong>
-        </div>`;
-    } else if (isMonthly) {
-      paymentSubRow = `
-        <div class="player-card-foot">
-          <span></span>
-          <span class="status-pill secondary">${ph('buildings')} Ghi sổ tháng</span>
-        </div>`;
-    } else {
-      paymentSubRow = `
-        <div class="player-card-foot">
-          <span></span>
-          <label class="paid-toggle-pill ${a.paid ? 'paid' : 'unpaid'}">
-            <input type="checkbox" class="att-paid-check" data-paid-index="${i}" ${a.paid ? 'checked' : ''}>
-            <span>${a.paid ? ph('check') + ' Đã đóng' : ph('hourglass') + ' Chưa đóng'}</span>
-          </label>
-        </div>`;
+      paidControl = `
+        <label class="paid-toggle-pill ${a.paid !== false ? 'paid' : 'unpaid'}">
+          <input type="checkbox" class="att-paid-check" data-paid-index="${i}" ${a.paid !== false ? 'checked' : ''}>
+          <span>${a.paid !== false ? ph('check') + ' Đã thu' : 'Chưa thu'}</span>
+        </label>`;
+    } else if (isPresent && !isMonthly) {
+      paidControl = `
+        <label class="paid-toggle-pill ${a.paid ? 'paid' : 'unpaid'}">
+          <input type="checkbox" class="att-paid-check" data-paid-index="${i}" ${a.paid ? 'checked' : ''}>
+          <span>${a.paid ? ph('check') + ' Đã đóng' : 'Chưa đóng'}</span>
+        </label>`;
     }
+    const feeText = !a.guest && !isPresent ? fmt(0) : fmt(feeVal);
 
     const cardHtml = `
       <div class="attendance-player-card attendance-row ${!isPresent && !a.guest ? 'is-absent' : ''} ${a.guest ? 'tx-swipe-content is-editable' : ''}" data-index="${i}">
@@ -1981,12 +1965,12 @@ function renderAttendanceRows(records) {
                 <strong>${esc(memberName(a))}</strong>
               </div>
               <small>
-                <b class="${a.gender === 'female' ? 'text-female' : 'text-secondary'}">${a.gender === 'female' ? 'Nữ' : 'Nam'}</b>
-                &nbsp;•&nbsp; ${isMonthly ? '<i>Đóng cuối tháng</i>' : `<b>${fmt(feeVal)}</b>`}
+                ${isMonthly ? '<i>Đóng cuối tháng</i>' : `<b>${feeText}</b>`}
                 ${a.guest ? ' &nbsp;•&nbsp; <b class="text-success">Thu trước</b>' : ''}
               </small>
             </div>
           </div>
+          <div class="player-controls">
           ${a.guest
             ? ''
             : `<select class="presence-select ${isPresent ? 'present-active' : ''}" aria-label="Điểm danh">
@@ -1994,8 +1978,9 @@ function renderAttendanceRows(records) {
                 <option value="not_attending" ${a.presence === 'not_attending' ? 'selected' : ''}>Không tham gia</option>
                 <option value="absent" ${a.presence === 'absent' ? 'selected' : ''}>Vắng có báo</option>
               </select>`}
+          ${paidControl}
+          </div>
         </div>
-        ${paymentSubRow}
       </div>`;
 
     if (a.guest) {
