@@ -653,6 +653,8 @@ button:active {
   background: var(--female-bg);
   color: var(--female);
 }
+.gender-svg.male { color: var(--blue); }
+.gender-svg.female { color: var(--female); }
 .person-avatar svg,
 .person-avatar .gender-svg {
   display: block;
@@ -1310,6 +1312,18 @@ button:active {
 
 .transaction-icon.out {
   background: #fbefed;
+}
+
+.transaction-row .transaction-icon,
+.transaction-row .transaction-icon.out {
+  background: transparent !important;
+  border-radius: 0 !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+.transaction-row .transaction-icon svg {
+  width: 28px !important;
+  height: 28px !important;
 }
 
 .transaction-main {
@@ -4385,7 +4399,7 @@ dialog textarea:focus {
 
 .transaction-icon {
   background: var(--surface-subtle) !important;
-  color: var(--green) !important;
+  color: var(--muted) !important;
 }
 
 .transaction-icon .tx-svg {
@@ -4577,7 +4591,7 @@ dialog textarea:focus {
   height: 40px !important;
   border-radius: 12px !important;
   background: var(--surface-subtle) !important;
-  color: var(--green) !important;
+  color: var(--muted) !important;
 }
 
 .transaction-title {
@@ -4587,11 +4601,15 @@ dialog textarea:focus {
 
 .transaction-amount {
   font-weight: 700 !important;
-  color: var(--green) !important;
+  color: #43A574 !important;
 }
 
 .transaction-amount.out {
   color: var(--error) !important;
+}
+
+.transaction-icon:not(.out) {
+  color: #43A574 !important;
 }
 
 /* 9. Screen 4: Thành Viên Nhóm */
