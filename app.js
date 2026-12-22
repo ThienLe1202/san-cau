@@ -945,6 +945,12 @@ function autoEnsureUpcomingSessions(force = false) {
 autoEnsureUpcomingSessions();
 
 // 5. Session Card Renderer (Strict 70% Neutral White Card + 20% Primary CTA + 5% Secondary/Functional)
+// Số sân có thể được nhập là "1" hoặc "Sân 1": không lặp chữ "Sân"
+function courtNumberLabel(value) {
+  const text = String(value).trim();
+  return /^sân/i.test(text) ? text : `Sân ${text}`;
+}
+
 function makeSessionCard(s) {
   const attendees = s.attendees || [],
     fixedCount = attendees.filter(a => !a.guest && a.presence === 'present').length,
@@ -961,7 +967,7 @@ function makeSessionCard(s) {
     venueTitle = s.courtName ? courtLabel({ name: s.courtName }) : court ? courtLabel(court) : (s.note || 'Sân số 1'),
     number = s.courtNumber ?? court?.number,
     address = s.courtAddress ?? court?.address,
-    courtNo = number ? ` · Sân số ${number}` : '',
+    courtNo = number ? ` · ${courtNumberLabel(number)}` : '',
     collected = sessionCollected(s),
     expected = sessionExpected(s),
     pct = expected > 0 ? Math.min(100, Math.round((collected / expected) * 100)) : (done ? 100 : 0);
@@ -1201,15 +1207,8 @@ function render() {
   // Members Tab (Tab 3)
   if ($('memberMonthLabel')) $('memberMonthLabel').textContent = monthLabel(memberMonth);
   if ($('memberMonth')) $('memberMonth').value = memberMonth;
-  $('memberAttendanceHint').textContent = 'Buổi có mặt · ' + monthLabel(memberMonth);
   $('memberCount').innerHTML = `<span class="status-dot"></span> ${state.members.length} cố định`;
   if ($('memberCountHeading')) $('memberCountHeading').textContent = String(state.members.length);
-  if ($('memberStatsUpdated')) {
-    const nowTime = new Date();
-    const hh = String(nowTime.getHours()).padStart(2, '0');
-    const mm = String(nowTime.getMinutes()).padStart(2, '0');
-    $('memberStatsUpdated').textContent = `Cập nhật lúc ${hh}:${mm}`;
-  }
 
   // Monthly attendance analytics
   const occurredInMonth = state.sessions.filter(s => s.status !== 'passed' && s.date <= now && monthKey(s.date) === memberMonth);
@@ -1386,7 +1385,7 @@ function updateTeamCourtInfo({ name, number, address, rate, from }) {
   }
 
   save();
-  const numLabel = newNumber ? ` · Sân ${newNumber}` : '';
+  const numLabel = newNumber ? ` · ${courtNumberLabel(newNumber)}` : '';
   showToast(`Đã lưu ${newName}${numLabel} (${fmt(newRate)}/giờ từ ${monthLabel(from)})`);
 }
 
@@ -1875,7 +1874,7 @@ function openAttendance(s) {
   const court = state.courts.find(c => c.id === s.courtId) || state.courts.find(c => c.name === s.courtName);
   const courtName = s.courtName || court?.name || 'Sân số 1',
     courtNumber = s.courtNumber ?? court?.number,
-    courtText = `${courtLabel({ name: courtName })}${courtNumber ? ` (Sân ${courtNumber})` : ''}`;
+    courtText = `${courtLabel({ name: courtName })}${courtNumber ? ` (${courtNumberLabel(courtNumber)})` : ''}`;
   $('attendanceMeta').innerHTML = `
     <div class="meta-line-1">${ph('clock')} ${esc(s.start)} – ${esc(s.end)} &nbsp;•&nbsp; ${ph('map-pin')} ${esc(courtText)}</div>
     <div class="meta-line-2">${ph('users')} Tối đa 8 người</div>

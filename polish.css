@@ -45,3 +45,43 @@ dialog[open]::backdrop { animation: fadeIn 200ms ease; }
   dialog.bottom-sheet-dialog[open] { animation: fadeIn 200ms ease !important; }
   button:active:not(:disabled) { scale: 1; opacity: 0.75; }
 }
+
+/* ===== Một chuẩn chữ và khoảng cách cho mọi tab =====
+   Lưới 4px: lề trang 16 · giữa các khối 12 · trước đề mục 24 · đề mục tới nội dung 12 · trong thẻ 16
+   Cỡ chữ: tiêu đề trang 22 · đề mục 16 · nội dung 14 · phụ 12 */
+.page { padding: 8px 16px 24px !important; }
+
+/* Tiêu đề trang: cùng chiều cao và vị trí dù có hay không có nút */
+.page-title {
+  display: flex !important; align-items: center; justify-content: space-between;
+  min-height: 44px !important; margin: 8px 0 16px !important; gap: 8px !important;
+}
+.page-title h1, .members-header-row h1, .greeting-block h1 { font-size: 22px !important; line-height: 28px !important; margin: 0 !important; }
+.page-title .primary.small, .page-title .btn-soft-neutral.small { height: 40px; min-height: 40px !important; }
+.greeting-block { margin: 8px 0 16px !important; }
+
+/* Thanh chọn tháng: một kiểu duy nhất */
+.finance-month { height: 48px; min-height: 48px !important; margin: 0 0 12px !important; padding: 0 4px !important; }
+.finance-month strong { font-size: 14px !important; line-height: 20px; }
+.finance-month button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; font-size: 16px !important; }
+
+/* Khoảng cách giữa các khối */
+.finance-hero-card, .hero-team-card, .court-estimate-card, .member-stats-card, .card-section-box, .finance-cards {
+  margin: 0 0 12px !important;
+}
+.finance-hero-card, .court-estimate-card, .member-stats-card, .card-section-box, .finance-stat-card, .session-card {
+  padding: 16px !important;
+}
+.finance-cards, .session-list, .member-list { gap: 12px !important; }
+.member-stats-top { margin-bottom: 12px !important; }
+.segmented-filters { margin: 0 0 12px !important; }
+
+/* Đề mục: cùng cỡ, cùng khoảng cách */
+.section-head, .roster-list-head { margin: 24px 0 12px !important; padding: 0 !important; min-height: 24px; }
+.section-head h2, .card-section-title h2, .team-court-section .card-section-title h2,
+.court-estimate-title-group h3, .roster-list-label {
+  font-size: 16px !important; font-weight: 800 !important; line-height: 24px !important;
+  letter-spacing: 0 !important; margin: 0 !important; color: var(--ink) !important;
+}
+.roster-sort-label { font-size: 12px !important; }
+.card-section-head, .court-estimate-head { margin-bottom: 12px !important; }
