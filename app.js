@@ -1944,13 +1944,13 @@ function renderAttendanceRows(records) {
       paidControl = `
         <label class="paid-toggle-pill ${a.paid !== false ? 'paid' : 'unpaid'}">
           <input type="checkbox" class="att-paid-check" data-paid-index="${i}" ${a.paid !== false ? 'checked' : ''}>
-          <span>${a.paid !== false ? ph('check') + ' Đã thu' : 'Chưa thu'}</span>
+          <span>${a.paid !== false ? 'Đã thu' : 'Chưa thu'}</span>
         </label>`;
     } else if (isPresent && !isMonthly) {
       paidControl = `
         <label class="paid-toggle-pill ${a.paid ? 'paid' : 'unpaid'}">
           <input type="checkbox" class="att-paid-check" data-paid-index="${i}" ${a.paid ? 'checked' : ''}>
-          <span>${a.paid ? ph('check') + ' Đã đóng' : 'Chưa đóng'}</span>
+          <span>${a.paid ? 'Đã đóng' : 'Chưa đóng'}</span>
         </label>`;
     }
     const feeText = !a.guest && !isPresent ? fmt(0) : fmt(feeVal);
