@@ -157,7 +157,7 @@
         label.firstChild.textContent = index === 0 ? 'Thành viên nam' : 'Thành viên nữ';
       }
       input.setAttribute('aria-label', (index === 0 ? 'Phí nam' : 'Phí nữ') + ' (nghìn đồng mỗi buổi)');
-      input.setAttribute('inputmode', 'decimal');
+      input.setAttribute('inputmode', 'numeric');
     });
   }
 

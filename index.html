@@ -17,10 +17,10 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="style.css?v=ui-70-20-5-5-v116">
-  <link rel="stylesheet" href="antd-design-system.css?v=ui-70-20-5-5-v116">
-  <link rel="stylesheet" href="sports-theme.css?v=ui-70-20-5-5-v116">
-  <link rel="stylesheet" href="polish.css?v=ui-70-20-5-5-v116">
+  <link rel="stylesheet" href="style.css?v=ui-70-20-5-5-v117">
+  <link rel="stylesheet" href="antd-design-system.css?v=ui-70-20-5-5-v117">
+  <link rel="stylesheet" href="sports-theme.css?v=ui-70-20-5-5-v117">
+  <link rel="stylesheet" href="polish.css?v=ui-70-20-5-5-v117">
 </head>
 <body>
   <!-- TOPBAR: Level 1 Context Switcher + Quick Actions -->
@@ -350,8 +350,8 @@
         </div>
         <div id="feeSettingsFields" hidden>
           <div class="form-grid">
-            <label>Phí nam (₫/buổi)<span class="money-k-wrap"><input id="maleFee" type="text" inputmode="decimal" required value="45" placeholder="45"><span class="money-k-suffix">.000₫</span></span></label>
-            <label>Phí nữ (₫/buổi)<span class="money-k-wrap"><input id="femaleFee" type="text" inputmode="decimal" required value="40" placeholder="40"><span class="money-k-suffix">.000₫</span></span></label>
+            <label>Phí nam (₫/buổi)<span class="money-k-wrap"><input id="maleFee" type="text" inputmode="numeric" required value="45" placeholder="45"><span class="money-k-suffix">.000₫</span></span></label>
+            <label>Phí nữ (₫/buổi)<span class="money-k-wrap"><input id="femaleFee" type="text" inputmode="numeric" required value="40" placeholder="40"><span class="money-k-suffix">.000₫</span></span></label>
           </div>
           <p class="hint">Phí mới áp dụng cho điểm danh mới và khách thêm sau khi lưu. Các khoản đã ghi nhận hoặc đã thu giữ nguyên mức phí cũ.</p>
           <button class="primary" type="submit">Lưu phí tham gia</button>
@@ -505,7 +505,7 @@
           <input id="newTeamCourtName" maxlength="80" placeholder="Ví dụ: Sân Lan Anh" value="Sân số 1" required>
         </label>
         <label>Giá sân / giờ (₫)
-          <span class="money-k-wrap"><input id="newTeamCourtRate" type="text" inputmode="decimal" value="75" placeholder="75" required><span class="money-k-suffix">.000₫</span></span>
+          <span class="money-k-wrap"><input id="newTeamCourtRate" type="text" inputmode="numeric" value="75" placeholder="75" required><span class="money-k-suffix">.000₫</span></span>
         </label>
       </div>
       <label>Địa chỉ sân
@@ -513,14 +513,14 @@
       </label>
       <div class="form-grid">
         <label>Phí Nam / buổi (₫)
-          <span class="money-k-wrap"><input id="newTeamMaleFee" type="text" inputmode="decimal" value="45" placeholder="45" required><span class="money-k-suffix">.000₫</span></span>
+          <span class="money-k-wrap"><input id="newTeamMaleFee" type="text" inputmode="numeric" value="45" placeholder="45" required><span class="money-k-suffix">.000₫</span></span>
         </label>
         <label>Phí Nữ / buổi (₫)
-          <span class="money-k-wrap"><input id="newTeamFemaleFee" type="text" inputmode="decimal" value="40" placeholder="40" required><span class="money-k-suffix">.000₫</span></span>
+          <span class="money-k-wrap"><input id="newTeamFemaleFee" type="text" inputmode="numeric" value="40" placeholder="40" required><span class="money-k-suffix">.000₫</span></span>
         </label>
       </div>
       <label>Số dư quỹ ban đầu (₫)
-        <span class="money-k-wrap"><input id="newTeamOpening" type="text" inputmode="decimal" value="0" placeholder="0" required><span class="money-k-suffix">.000₫</span></span>
+        <span class="money-k-wrap"><input id="newTeamOpening" type="text" inputmode="numeric" value="0" placeholder="0" required><span class="money-k-suffix">.000₫</span></span>
       </label>
       <div class="dialog-actions">
         <button type="submit" class="primary">Tạo Team &amp; Chuyển sang</button>
@@ -656,7 +656,7 @@
           </div>
           <div class="form-grid compact-grid">
             <label>Số giờ<input id="casualHours" type="number" min="0.5" step="0.5" value="2" required></label>
-            <label>Giá sân/giờ (₫)<span class="money-k-wrap"><input id="casualCourtRate" type="text" inputmode="decimal" value="80" placeholder="80" required><span class="money-k-suffix">.000₫</span></span></label>
+            <label>Giá sân/giờ (₫)<span class="money-k-wrap"><input id="casualCourtRate" type="text" inputmode="numeric" value="80" placeholder="80" required><span class="money-k-suffix">.000₫</span></span></label>
           </div>
           <div class="cost-subtotal-row">
             <span>Tổng tiền sân:</span>
@@ -670,7 +670,7 @@
           </div>
           <div class="form-grid compact-grid">
             <label>Giá 1 quả cầu (₫)
-              <span class="money-k-wrap"><input id="casualShuttlePrice" type="text" inputmode="decimal" value="25" placeholder="25" required><span class="money-k-suffix">.000₫</span></span>
+              <span class="money-k-wrap"><input id="casualShuttlePrice" type="text" inputmode="numeric" value="25" placeholder="25" required><span class="money-k-suffix">.000₫</span></span>
             </label>
           </div>
         </div>
@@ -745,7 +745,7 @@
             <span>Nước uống / Phụ phí</span>
           </div>
           <div class="money-k-wrap no-mt">
-            <input id="collectExtraCost" type="text" inputmode="decimal" value="0" placeholder="0">
+            <input id="collectExtraCost" type="text" inputmode="numeric" value="0" placeholder="0">
             <span class="money-k-suffix">.000₫</span>
           </div>
         </div>
@@ -781,7 +781,7 @@
               <p id="collectGenderFormulaText">Nam đóng cao hơn Nữ để cân bằng chi phí</p>
               <div class="split-discount-inline">
                 <span>Nữ giảm so với Nam:</span>
-                <span class="money-k-wrap no-mt" style="max-width:130px"><input id="collectFemaleDiscount" type="text" inputmode="decimal" value="15" placeholder="15"><span class="money-k-suffix">.000₫</span></span>
+                <span class="money-k-wrap no-mt" style="max-width:130px"><input id="collectFemaleDiscount" type="text" inputmode="numeric" value="15" placeholder="15"><span class="money-k-suffix">.000₫</span></span>
               </div>
             </div>
           </label>
@@ -854,7 +854,7 @@
           <option value="passed">Nhường sân cho người khác</option>
         </select>
       </label>
-      <label id="passAmountField" hidden>Tiền nhận khi nhường sân (₫)<span class="money-k-wrap"><input id="passAmount" type="text" inputmode="decimal" value="0" placeholder="150"><span class="money-k-suffix">.000₫</span></span></label>
+      <label id="passAmountField" hidden>Tiền nhận khi nhường sân (₫)<span class="money-k-wrap"><input id="passAmount" type="text" inputmode="numeric" value="0" placeholder="150"><span class="money-k-suffix">.000₫</span></span></label>
       <div class="form-grid">
         <label>Số giờ
           <select id="courtHours" required>
@@ -865,7 +865,7 @@
             <option value="3">3h</option>
           </select>
         </label>
-        <label>Giá sân/giờ (₫)<span class="money-k-wrap"><input id="courtHourlyRate" type="text" inputmode="decimal" value="75" placeholder="75" required><span class="money-k-suffix">.000₫</span></span></label>
+        <label>Giá sân/giờ (₫)<span class="money-k-wrap"><input id="courtHourlyRate" type="text" inputmode="numeric" value="75" placeholder="75" required><span class="money-k-suffix">.000₫</span></span></label>
       </div>
       <input id="courtCost" type="hidden">
       <p class="hint" id="sessionCostHint" aria-live="polite">2 giờ × 75.000 ₫/giờ = 150.000 ₫</p>
@@ -983,7 +983,7 @@
         </select>
       </label>
       <p class="hint">Tiền sân: ghi số thực trả cuối tháng.</p>
-      <label>Số tiền (₫)<span class="money-k-wrap"><input id="expenseAmount" type="text" inputmode="decimal" placeholder="150" required><span class="money-k-suffix">.000₫</span></span></label>
+      <label>Số tiền (₫)<span class="money-k-wrap"><input id="expenseAmount" type="text" inputmode="numeric" placeholder="150" required><span class="money-k-suffix">.000₫</span></span></label>
       <label>Ngày chi<input id="expenseDate" type="date" required></label>
       <label>Ghi chú<input id="expenseNote" placeholder="Ví dụ: mua ống cầu Hải Yến"></label>
       <div class="dialog-actions">
@@ -1001,7 +1001,7 @@
         </div>
         <button type="button" class="close" aria-label="Đóng"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM181.66,170.34a8,8,0,0,1-11.32,11.32L128,139.31,85.66,181.66a8,8,0,0,1-11.32-11.32L116.69,128,74.34,85.66A8,8,0,0,1,85.66,74.34L128,116.69l42.34-42.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
       </div>
-      <label>Số tiền hiện có trong quỹ (₫)<span class="money-k-wrap"><input id="openingAmount" type="text" inputmode="decimal" placeholder="500" required><span class="money-k-suffix">.000₫</span></span></label>
+      <label>Số tiền hiện có trong quỹ (₫)<span class="money-k-wrap"><input id="openingAmount" type="text" inputmode="numeric" placeholder="500" required><span class="money-k-suffix">.000₫</span></span></label>
       <label>Ngày bắt đầu theo dõi<input id="openingDate" type="date" required></label>
       <div class="dialog-actions">
         <button class="primary" value="default">Lưu số dư</button>
@@ -1040,7 +1040,7 @@
       <label>Thành viên<select id="monthlyMember" required></select></label>
       <label>Tháng cần thu<input id="monthlyMonth" type="month" required></label>
       <p class="hint" id="monthlySummary"></p>
-      <label>Số tiền thực nhận (₫)<span class="money-k-wrap"><input id="monthlyAmount" type="text" inputmode="decimal" placeholder="180" required><span class="money-k-suffix">.000₫</span></span></label>
+      <label>Số tiền thực nhận (₫)<span class="money-k-wrap"><input id="monthlyAmount" type="text" inputmode="numeric" placeholder="180" required><span class="money-k-suffix">.000₫</span></span></label>
       <label>Ngày nhận tiền<input id="monthlyDate" type="date" required></label>
       <p class="hint">Có thể thu thiếu hoặc dư.</p>
       <div class="dialog-actions">
@@ -1078,7 +1078,7 @@
       </label>
 
       <label>Giá sân theo giờ (₫/giờ)
-        <span class="money-k-wrap"><input id="teamCourtInputRate" type="text" inputmode="decimal" required placeholder="80"><span class="money-k-suffix">.000₫</span></span>
+        <span class="money-k-wrap"><input id="teamCourtInputRate" type="text" inputmode="numeric" required placeholder="80"><span class="money-k-suffix">.000₫</span></span>
       </label>
 
       <label>Áp dụng giá mới
@@ -1115,9 +1115,9 @@
 
   <div id="toast" class="toast" role="status"></div>
 
-  <script src="icons.js?v=ui-70-20-5-5-v116"></script>
-  <script src="layout.js?v=ui-70-20-5-5-v116"></script>
-  <script src="app.js?v=ui-70-20-5-5-v116"></script>
-  <script src="cloud-sync.js?v=ui-70-20-5-5-v116"></script>
+  <script src="icons.js?v=ui-70-20-5-5-v117"></script>
+  <script src="layout.js?v=ui-70-20-5-5-v117"></script>
+  <script src="app.js?v=ui-70-20-5-5-v117"></script>
+  <script src="cloud-sync.js?v=ui-70-20-5-5-v117"></script>
 </body>
 </html>

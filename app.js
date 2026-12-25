@@ -2,7 +2,9 @@ const KEY = 'san-cau-data-v1',
   $ = id => document.getElementById(id),
   localDate = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`,
   today = () => localDate(),
-  fmt = n => new Intl.NumberFormat('vi-VN').format(Math.round(n || 0)) + ' ₫',
+  // Money is kept to whole thousands: the last three digits are dropped.
+  toThousands = n => Math.trunc(Math.round(n || 0) / 1000) * 1000 || 0,
+  fmt = n => new Intl.NumberFormat('vi-VN').format(toThousands(n)) + ' ₫',
   parseDate = s => new Date(s + 'T12:00:00'),
   viDate = s => parseDate(s).toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' }),
   shortDate = s => parseDate(s).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' }),
@@ -33,14 +35,13 @@ function parseMoneyK(val) {
   if (!s) return 0;
   const n = Number(s);
   if (!Number.isFinite(n) || n < 0) return NaN;
-  return Math.round(n * 1000);
+  return toThousands(n * 1000);
 }
 
 function fmtMoneyK(vnd) {
   const n = Number(vnd);
   if (!Number.isFinite(n) || n <= 0) return '0';
-  const k = Math.round(n) / 1000;
-  return Number.isInteger(k) ? String(k) : String(Number(k.toFixed(3)));
+  return String(toThousands(n) / 1000);
 }
 
 function syncMoneyKBox(input) {
@@ -53,14 +54,6 @@ function syncMoneyKBox(input) {
   const isEmpty = raw.trim() === '';
   sizer.dataset.value = isEmpty ? (input.placeholder || '0') : raw;
   wrap.classList.toggle('is-empty', isEmpty);
-  const hasDecimal = !isEmpty && /[.,]/.test(raw);
-  wrap.classList.toggle('is-decimal', hasDecimal);
-  if (hasDecimal) {
-    const vnd = parseMoneyK(raw);
-    suffix.textContent = Number.isFinite(vnd) ? `(= ${fmt(vnd)})` : '.000₫';
-  } else {
-    suffix.textContent = '.000₫';
-  }
 }
 
 function selectAllMoneyK(input) {
@@ -113,6 +106,11 @@ function focusSelectMoneyK(input) {
     };
 
     input.addEventListener('beforeinput', ev => {
+      // No amounts below 1.000: refuse a typed or pasted decimal separator.
+      if (/[.,]/.test(ev.data || ev.dataTransfer?.getData('text') || '')) {
+        ev.preventDefault();
+        return;
+      }
       if (!replaceReady) return;
       if (ev.inputType === 'insertText' && ev.data) {
         ev.preventDefault();
@@ -131,6 +129,8 @@ function focusSelectMoneyK(input) {
     });
 
     input.addEventListener('input', () => {
+      // Fallback for keyboards whose beforeinput cannot be cancelled.
+      if (/[.,]/.test(input.value)) input.value = input.value.replace(/[.,].*$/, '');
       if (replaceReady) {
         const cur = input.value;
         const prev = replacePrevVal;
@@ -1470,8 +1470,8 @@ function openTeamCourtEditDialog(focusFieldId = null) {
 }
 
 function fmtHtml(n, sign = '') {
-  const num = Number(n || 0);
-  const absFormatted = Math.abs(Math.round(num)).toLocaleString('vi-VN');
+  const num = toThousands(Number(n || 0));
+  const absFormatted = Math.abs(num).toLocaleString('vi-VN');
   const prefix = sign || (num < 0 ? '−' : '');
   return `${prefix}${absFormatted}<span class="currency-unit">₫</span>`;
 }
