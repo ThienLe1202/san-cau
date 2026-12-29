@@ -95,3 +95,6 @@ dialog[open]::backdrop { animation: fadeIn 200ms ease; }
 #attendanceRows .player-controls .presence-select { width: 100% !important; min-width: 0; height: 36px !important; min-height: 36px; margin: 0; }
 #attendanceRows .paid-toggle-pill input { flex: none; width: 16px; height: 16px; min-height: 0; margin: 0; padding: 0; }
 #attendanceRows .player-controls .paid-toggle-pill { display: flex; justify-content: center; height: 36px; padding: 0 12px; font-size: 12px; }
+
+/* Màn điểm danh cuộn cả trang, không cuộn riêng danh sách (tránh thẻ cuối bị thanh tổng che) */
+#attendanceRows { max-height: none; overflow: visible; }
